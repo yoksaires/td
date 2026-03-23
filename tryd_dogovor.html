@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер по созданию трудового договора (РФ) + PDF</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        /* Все предыдущие стили остаются без изменений */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        h1 {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .form-panel, .preview-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .form-panel {
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .form-panel h2, .preview-panel h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group input[type="number"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .checkbox-group label:hover {
+            background-color: #f5f5f5;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            border: 2px solid transparent;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .radio-option:hover {
+            background-color: #f5f5f5;
+            border-color: #667eea;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .section-title {
+            font-size: 1.1em;
+            color: #764ba2;
+            margin: 25px 0 15px 0;
+            font-weight: bold;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        #contract-preview {
+            background: white;
+            padding: 40px;
+            border: 1px solid #ddd;
+            min-height: 600px;
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        #contract-preview h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        #contract-preview p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        #contract-preview .section {
+            margin-bottom: 20px;
+        }
+
+        #contract-preview .section-header {
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        .preview-panel {
+            position: sticky;
+            top: 20px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .small-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .button-row .download-btn {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Тренажер по созданию трудового договора (РФ)</h1>
+
+        <div class="form-panel">
+            <h2>Параметры договора</h2>
+
+            <!-- Номер договора -->
+            <div class="form-group">
+                <label>Номер договора:</label>
+                <input type="text" id="contract-number" placeholder="№ 1" value="1">
+            </div>
+
+            <div class="section-title">Информация о работодателе</div>
+            
+            <div class="form-group">
+                <label>Выберите статус работодателя:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="employer-status" value="jur" checked>
+                        <span>Юридическое лицо</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="employer-status" value="ip">
+                        <span>Индивидуальный предприниматель</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="employer-status" value="person">
+                        <span>Физическое лицо</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Юридическое лицо -->
+            <div id="employer-status-jur" style="display: block;">
+                <div class="form-group">
+                    <label>Укажите полное наименование работодателя</label>
+                    <input type="text" id="employer-name" placeholder="ООО &quot;Название компании&quot;">
+                </div>
+
+                <div class="form-group">
+                    <label>ФИО представителя работодателя (в родительном падеже)</label>
+                    <input type="text" id="employer-representative" placeholder="Иванова Ивана Ивановича">
+                </div>
+
+                <div class="form-group">
+                    <label>Должность представителя работодателя:</label>
+                    <input type="text" id="employer-position" value="генеральный директор" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Основание полномочий:</label>
+                    <input type="text" id="employer-authority" value="Устава" readonly>
+                </div>
+            </div>
+
+            <!-- Индивидуальный предприниматель -->
+            <div id="employer-status-ip" style="display: none;">
+                <div class="form-group">
+                    <label>Укажите полное ФИО работодателя</label>
+                    <input type="text" id="employer-ip-fullname" placeholder="Иванов Иван Иванович">
+                </div>
+
+                <div class="form-group">
+                    <label>ОГРНИП</label>
+                    <input type="text" id="employer-ip-ogrnip" placeholder="1027701234567">
+                </div>
+            </div>
+
+            <!-- Физическое лицо -->
+            <div id="employer-status-person" style="display: none;">
+                <div class="form-group">
+                    <label>Укажите полное ФИО работодателя</label>
+                    <input type="text" id="employer-person-fullname" placeholder="Иванов Иван Иванович">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Юридический адрес:</label>
+                <textarea id="employer-legal-address" placeholder="г. Москва, ул. Ленина, д.1, офис 1"></textarea>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>ИНН:</label>
+                    <input type="text" id="employer-inn" placeholder="7701234567">
+                </div>
+                <div class="form-group">
+                    <label>КПП:</label>
+                    <input type="text" id="employer-kpp" placeholder="770101001">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>ОГРН:</label>
+                <input type="text" id="employer-ogrn" placeholder="1027701234567">
+            </div>
+
+            <div class="form-group">
+                <label>Банковские реквизиты (р/с, БИК, банк):</label>
+                <textarea id="employer-bank" placeholder="р/с 40702810123450123456 в ПАО Сбербанк, БИК 044525225"></textarea>
+            </div>
+
+            <div class="section-title">Информация о работнике</div>
+
+            <div class="form-group">
+                <label>ФИО работника (полностью):</label>
+                <input type="text" id="employee-name" placeholder="Петров Петр Петрович">
+            </div>
+
+            <div class="form-group">
+                <label>Гражданство работника:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="employee-citizenship" value="ru" checked>
+                        <span>Гражданин России</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="employee-citizenship" value="foreign">
+                        <span>Иностранный гражданин</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="citizenship-foreign-fields" style="display: none;">
+                <div class="form-group">
+                    <label>Укажите страну</label>
+                    <input type="text" id="employee-foreign-country" placeholder="например, Республика Беларусь">
+                </div>
+
+                <div class="form-group">
+                    <label>Основанием пребывания на территории Российской Федерации является</label>
+                    <input type="text" id="employee-stay-base" placeholder="патент / разрешение на временное проживание / вид на жительство">
+                </div>
+
+                <div class="form-group">
+                    <label>Наличие разрешения на работу подтверждается</label>
+                    <input type="text" id="employee-work-permit" placeholder="реквизиты документа (номер, дата, кем выдан)">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Серия паспорта:</label>
+                    <input type="text" id="passport-series" placeholder="1234">
+                </div>
+                <div class="form-group">
+                    <label>Номер паспорта:</label>
+                    <input type="text" id="passport-number" placeholder="567890">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Кем выдан:</label>
+                <input type="text" id="passport-issued" placeholder="Отделом УФМС России по г. Москва">
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Дата выдачи:</label>
+                    <input type="date" id="passport-date">
+                </div>
+                <div class="form-group">
+                    <label>Код подразделения:</label>
+                    <input type="text" id="passport-code" placeholder="770-001">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Адрес регистрации (с индексом):</label>
+                <textarea id="employee-address" placeholder="г. Москва, ул. Примерная, д. 1, кв. 1, 123456"></textarea>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>СНИЛС:</label>
+                    <input type="text" id="employee-snils" placeholder="123-456-789 00">
+                </div>
+                <div class="form-group">
+                    <label>ИНН (при наличии):</label>
+                    <input type="text" id="employee-inn" placeholder="123456789012">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Телефон:</label>
+                <input type="text" id="employee-phone" placeholder="+7 (999) 123-45-67">
+            </div>
+
+            <div class="section-title">Условия труда</div>
+
+            <div class="form-group">
+                <label>Указать должность работника:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="employee-position-mode" value="yes" checked>
+                        <span>Да</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="employee-position-mode" value="no">
+                        <span>Нет</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="employee-position-block" style="display: block;">
+                <div class="form-group">
+                    <label>Укажите должность полностью</label>
+                    <input type="text" id="position" placeholder="Менеджер по продажам">
+                </div>
+            </div>
+
+            <div id="employee-function-block" style="display: none;">
+                <div class="form-group">
+                    <label>Укажите трудовую функцию (работу)</label>
+                    <textarea id="employee-function-description" placeholder="Например: выполнение работ по ..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Структурное подразделение:</label>
+                <input type="text" id="department" placeholder="Отдел продаж">
+            </div>
+
+            <div class="section-title">Трудовые обязанности и квалификация</div>
+
+            <div class="form-group">
+                <label>Трудовые обязанности указываются:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="duties-source" value="contract" checked>
+                        <span>В договоре</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="duties-source" value="instruction">
+                        <span>В должностной инструкции</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="duties-source" value="contract+instruction">
+                        <span>В договоре и должностной инструкции</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="duties-source" value="attachment">
+                        <span>В приложении к договору</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="duties-text-group" style="display: block;">
+                <div class="form-group">
+                    <label>Укажите трудовые обязанности</label>
+                    <textarea id="employee-duties" placeholder="Например: выполнение работ по должности, соблюдение требований работодателя и т.д."></textarea>
+                </div>
+            </div>
+
+            <div id="duties-attachment-name-group" style="display: none;">
+                <div class="form-group">
+                    <label>Укажите название приложения</label>
+                    <input type="text" id="employee-duties-attachment-name" placeholder="Приложение №1">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Указать квалификацию работника:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="has-qualification" value="no" checked>
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="has-qualification" value="yes">
+                        <span>Да</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="qualification-group" style="display: none;">
+                <div class="form-group">
+                    <label>Подробно укажите квалификацию работника</label>
+                    <textarea id="employee-qualification" placeholder="Например: высшее образование, опыт работы не менее ..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Место работы (адрес, если отличается от юридического):</label>
+                <textarea id="work-place" placeholder="г. Москва, ул. Тверская, д.1"></textarea>
+                <div class="small-note">Если совпадает с юридическим адресом, оставьте пустым</div>
+            </div>
+
+            <div class="form-group">
+                <label>Работа является:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="work-type" value="main" checked>
+                        <span>Основной работой</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="work-type" value="part-time">
+                        <span>Работой по совместительству</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Тип договора -->
+            <div class="form-group">
+                <label>Срок действия договора:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="fixed-term-type" value="indefinite" checked>
+                        <span>Бессрочный трудовой договор</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="fixed-term-type" value="fixed">
+                        <span>Срочный трудовой договор</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="fixed-term-fields" style="display: none; margin-left: 20px; margin-bottom: 15px;">
+                <div class="form-group">
+                    <label>Указание дату</label>
+                    <input type="text" id="fixed-term-end" placeholder="31.12.2025">
+                </div>
+                <div class="form-group">
+                    <label>Указание причину срочности договора</label>
+                    <textarea id="fixed-term-reason" placeholder="Например: на время выполнения заведомо определенной работы / иное"></textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Дата начала работы:</label>
+                <input type="date" id="start-date">
+            </div>
+
+            <div class="form-group">
+                <label>Устанавливается испытательный срок:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="probation-type" value="no" checked>
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="probation-type" value="yes">
+                        <span>Да</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group" id="probation-group" style="display: none;">
+                <label>Укажите размер испытательного срока</label>
+                <input type="text" id="probation-period" placeholder="например, 3 месяца">
+            </div>
+
+            <div class="section-title" style="margin-top: 10px;">Оплата труда</div>
+
+            <div class="form-group">
+                <label>Система оплаты труда:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="pay-mode" value="fixed" checked>
+                        <span>Должностной оклад</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="pay-mode" value="piece">
+                        <span>Сдельная оплата труда</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="pay-mode" value="tariff">
+                        <span>Тарифная ставка</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="pay-fixed-group" class="form-group" style="margin-top: 0;">
+                <label>указать размер оклада</label>
+                <input type="number" id="pay-fixed-amount" placeholder="50000" min="0" step="0.01">
+            </div>
+
+            <div id="pay-piece-group" class="form-group" style="display: none; margin-top: 0;">
+                <label>стоимость работы</label>
+                <input type="number" id="pay-piece-amount" placeholder="1000" min="0" step="0.01">
+
+                <label style="margin-top: 10px;">единица работы</label>
+                <input type="text" id="pay-piece-unit" placeholder="штука, час, заказ">
+
+                <label style="margin-top: 10px;">подробно опишите действие</label>
+                <textarea id="pay-piece-action-description" placeholder="изготовление одной детали, выполнение заказа и т.д."></textarea>
+
+                <label style="margin-top: 10px;">наименование документа</label>
+                <input type="text" id="pay-piece-doc-name" placeholder="Положением об оплате труда, сдельными расценками №...">
+            </div>
+
+            <div id="pay-tariff-group" class="form-group" style="display: none; margin-top: 0;">
+                <label>размер ставки</label>
+                <input type="number" id="pay-tariff-amount" placeholder="50000" min="0" step="0.01">
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Индексация заработной платы в связи с инфляцией:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="indexation-mode" value="no" checked>
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="indexation-mode" value="contract">
+                        <span>Да (определяется в договоре)</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="indexation-mode" value="local">
+                        <span>Да (определяется в локальном акте)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="indexation-contract-group" class="form-group" style="display: none; margin-top: 0;">
+                <label>указать порядок индексации</label>
+                <textarea id="indexation-order" placeholder="по прошествии одного календарного года размер заработной платы увеличивается на 5%"></textarea>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Предусмотреть компенсации для работника:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="compensations-mode" value="no" checked>
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="compensations-mode" value="yes">
+                        <span>Да (выбрать компенсации)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="compensations-details" style="display: none;">
+                <div class="form-group">
+                    <label>Компенсация за сверхурочную работу:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="overtime-comp" value="no" checked>
+                            <span>Нет</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="overtime-comp" value="yes">
+                            <span>Да (возможна при ненормированном рабочем дне)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Компенсация за работу в ночное время:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="night-comp" value="no" checked>
+                            <span>Нет</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="night-comp" value="yes">
+                            <span>Да</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Районный коэффициент / надбавки -->
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="has-district-coeff">
+                    <span>Применить районный коэффициент / северные надбавки</span>
+                </label>
+            </div>
+            <div id="district-coeff-fields" style="display: none; margin-left: 20px;">
+                <div class="form-group">
+                    <label>Районный коэффициент (например, 1.15):</label>
+                    <input type="number" id="district-coeff" value="1.15" step="0.01" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Процентная надбавка (например, 50%):</label>
+                    <input type="number" id="north-bonus" value="50" min="0" max="100">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Предусмотреть стимулирующие выплаты:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="stim-payouts-mode" value="no" checked>
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="stim-payouts-mode" value="bonus">
+                        <span>Да (премия)</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="stim-payouts-mode" value="allowance">
+                        <span>Да (надбавка к зарплате)</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="stim-payouts-mode" value="both">
+                        <span>Да (премия и надбавка)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="stim-payouts-fields" class="form-group" style="display: none;">
+                <label>укажите размер премии</label>
+                <input type="number" id="stim-bonus-amount" placeholder="50000" min="0" step="0.01">
+            </div>
+
+            <div id="stim-allowance-fields" class="form-group" style="display: none;">
+                <label>укажите размер надбавки</label>
+                <input type="number" id="stim-allowance-amount" placeholder="10000" min="0" step="0.01">
+            </div>
+
+            <!-- Вредные условия -->
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="has-harmful">
+                    <span>Вредные / опасные условия труда</span>
+                </label>
+            </div>
+            <div id="harmful-fields" style="display: none; margin-left: 20px;">
+                <div class="form-group">
+                    <label>Компенсации (дополнительный отпуск, доплата, питание):</label>
+                    <textarea id="harmful-comp" placeholder="Дополнительный отпуск 7 дней, доплата 4% оклада"></textarea>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Режим работы:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="work-mode" value="flexible">
+                        <span>Гибкое рабочее время</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="work-mode" value="five" checked>
+                        <span>5 дней в неделю</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="work-mode" value="six">
+                        <span>6 дней в неделю</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="work-mode" value="irregular">
+                        <span>Ненормированный рабочий день</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="work-mode" value="shift">
+                        <span>Сменная работа</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="work-mode" value="night">
+                        <span>Работа в ночное время</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- A) Гибкое рабочее время -->
+            <div id="work-mode-flexible-fields" style="display: none;">
+                <div class="form-group">
+                    <label>суммарной продолжительностью (часов в неделю)</label>
+                    <input type="number" id="flex-total-hours-week" value="40" min="0" step="1">
+                </div>
+                <div class="form-group">
+                    <label>(часов в день)</label>
+                    <input type="number" id="flex-hours-per-day" value="8" min="0" step="1">
+                </div>
+                <div class="form-group">
+                    <label>Рабочие дни</label>
+                    <input type="text" id="flex-working-days" placeholder="понедельник, вторник, среда, четверг, пятница">
+                </div>
+                <div class="form-group">
+                    <label>Выходные дни</label>
+                    <input type="text" id="flex-weekend-days" placeholder="суббота, воскресенье">
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Фиксированное время присутствия: с</label>
+                        <input type="time" id="flex-presence-from">
+                    </div>
+                    <div class="form-group">
+                        <label>до</label>
+                        <input type="time" id="flex-presence-to">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Перерыв для отдыха и питания: с</label>
+                        <input type="time" id="flex-break-from">
+                    </div>
+                    <div class="form-group">
+                        <label>до</label>
+                        <input type="time" id="flex-break-to">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Переменное время (можно начинать работу): с</label>
+                        <input type="time" id="flex-variable-start-from">
+                    </div>
+                    <div class="form-group">
+                        <label>до</label>
+                        <input type="time" id="flex-variable-start-to">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Переменное время (можно заканчивать работу): с</label>
+                        <input type="time" id="flex-variable-end-from">
+                    </div>
+                    <div class="form-group">
+                        <label>до</label>
+                        <input type="time" id="flex-variable-end-to">
+                    </div>
+                </div>
+            </div>
+
+            <!-- B) 5 дней в неделю -->
+            <div id="work-mode-five-fields" style="display: block;">
+                <div class="form-group">
+                    <label>количество часов в день</label>
+                    <input type="number" id="five-hours-per-day" value="8" min="0" step="1">
+                </div>
+                <div class="form-group">
+                    <label>Время начала работы</label>
+                    <input type="text" id="five-start-time" placeholder="09:00">
+                </div>
+                <div class="form-group">
+                    <label>Время окончания работы</label>
+                    <input type="text" id="five-end-time" placeholder="18:00">
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Перерыв: с</label>
+                        <input type="text" id="five-break-from" placeholder="13:00">
+                    </div>
+                    <div class="form-group">
+                        <label>до</label>
+                        <input type="text" id="five-break-to" placeholder="14:00">
+                    </div>
+                </div>
+            </div>
+
+            <!-- C) 6 дней в неделю -->
+            <div id="work-mode-six-fields" style="display: none;">
+                <div class="form-group">
+                    <label>с понедельника по пятницу (часов)</label>
+                    <input type="number" id="six-mon-fri-hours" value="8" min="0" step="1">
+                </div>
+                <div class="form-group">
+                    <label>в субботу (часов)</label>
+                    <input type="number" id="six-sat-hours" value="5" min="0" step="1">
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Перерыв: с</label>
+                        <input type="text" id="six-break-from" placeholder="13:00">
+                    </div>
+                    <div class="form-group">
+                        <label>до</label>
+                        <input type="text" id="six-break-to" placeholder="14:00">
+                    </div>
+                </div>
+            </div>
+
+            <!-- D) Ненормированный рабочий день (без полей) -->
+            <div id="work-mode-irregular-fields" style="display: none;"></div>
+
+            <!-- E) Сменная работа (без полей) -->
+            <div id="work-mode-shift-fields" style="display: none;"></div>
+
+            <!-- F) Работа в ночное время -->
+            <div id="work-mode-night-fields" style="display: none;">
+                <div class="form-group">
+                    <label>количество часов в день</label>
+                    <input type="number" id="night-hours-per-day" value="7" min="0" step="1">
+                </div>
+                <div class="form-group">
+                    <label>Время начала работы</label>
+                    <input type="text" id="night-start-time" placeholder="22:00">
+                </div>
+                <div class="form-group">
+                    <label>Время окончания работы</label>
+                    <input type="text" id="night-end-time" placeholder="06:00">
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label>Перерыв: с</label>
+                        <input type="text" id="night-break-from" placeholder="02:00">
+                    </div>
+                    <div class="form-group">
+                        <label>до</label>
+                        <input type="text" id="night-break-to" placeholder="02:30">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>продолжительность перерыва</label>
+                    <input type="text" id="night-break-duration" placeholder="30 минут / 0,5 часа">
+                </div>
+            </div>
+
+            <!-- Рабочее место -->
+            <div class="form-group" style="margin-top: 10px;">
+                <label>Рабочее место:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="workplace-mode" value="address" checked>
+                        <span>Конкретный адрес</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="workplace-mode" value="remote">
+                        <span>Дистанционная работа</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="workplace-mode" value="hybrid">
+                        <span>Комбинированная (гибридная) работа</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="workplace-mode" value="travel">
+                        <span>Разъездная работа</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="workplace-address-group" class="form-group" style="display: block;">
+                <label>укажите точный адрес</label>
+                <textarea id="workplace-address" placeholder="например, г. Москва, ул. Ленина, д. 1, оф. 101"></textarea>
+            </div>
+            <div id="workplace-remote-group" class="form-group" style="display: none;">
+                <label>населенный пункт</label>
+                <input type="text" id="workplace-settlement" placeholder="например, г. Санкт-Петербург">
+            </div>
+            <div id="workplace-hybrid-group" class="form-group" style="display: none;">
+                <label>адрес рабочего места</label>
+                <textarea id="workplace-hybrid-address" placeholder="адрес офиса/стационарного места"></textarea>
+            </div>
+            <div id="workplace-travel-group" style="display: none;"></div>
+
+            <div class="form-group">
+                <label>Ежегодный оплачиваемый отпуск (календарных дней):</label>
+                <input type="number" id="vacation-days" value="28" min="28">
+            </div>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="has-additional-vacation">
+                    <span>Дополнительный отпуск</span>
+                </label>
+            </div>
+
+            <div class="form-group" id="additional-vacation-group" style="display: none;">
+                <label>Дополнительный отпуск (дней):</label>
+                <input type="number" id="additional-vacation-days" value="7" min="1">
+            </div>
+
+            <div class="form-group">
+                <label>Оплата труда:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="salary-transaction-mode" value="bank" checked>
+                        <span>Безналичные денежные средства</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="salary-transaction-mode" value="cash">
+                        <span>Наличные денежные средства</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Даты выплаты зарплаты -->
+            <div class="row">
+                <div class="form-group">
+                    <label>Дата выплаты аванса (число):</label>
+                    <input type="number" id="advance-day" value="20" min="1" max="31">
+                </div>
+                <div class="form-group">
+                    <label>Дата окончательного расчёта (число):</label>
+                    <input type="number" id="salary-day" value="5" min="1" max="31">
+                </div>
+            </div>
+
+            <div class="section-title">Дополнительные условия</div>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="has-nda">
+                    <span>Включить условие о неразглашении коммерческой тайны</span>
+                </label>
+            </div>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="has-material-liability">
+                    <span>Полная материальная ответственность (с заключением отдельного договора)</span>
+                </label>
+            </div>
+
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" id="has-business-trips">
+                    <span>Работа предполагает командировки</span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label>Предусмотреть дополнительные гарантии (оплата переезда, жилья, обучения):</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="extra-guarantees-mode" value="no" checked>
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="extra-guarantees-mode" value="yes">
+                        <span>Да (выбрать гарантии)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="extra-guarantees-block" style="display: none;">
+                <div class="form-group">
+                    <label>Возмещение расходов на переезд:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="relocation-guarantee" value="no" checked>
+                            <span>Нет</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="relocation-guarantee" value="yes">
+                            <span>Да</span>
+                        </label>
+                    </div>
+                    <div id="relocation-max-group" class="form-group" style="display: none;">
+                        <label>максимальная сумма компенсации</label>
+                        <input type="number" id="relocation-max-amount" placeholder="например, 200000" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Возмещение расходов на наём жилья:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="housing-guarantee" value="no" checked>
+                            <span>Нет</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="housing-guarantee" value="yes">
+                            <span>Да</span>
+                        </label>
+                    </div>
+                    <div id="housing-max-group" class="form-group" style="display: none;">
+                        <label>максимальная сумма расходов в месяц</label>
+                        <input type="number" id="housing-max-amount" placeholder="например, 30000" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Дополнительное страхование (ДМС) за счет работодателя:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="dms-guarantee" value="no" checked>
+                            <span>Нет</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="dms-guarantee" value="yes">
+                            <span>Да</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Обучение работника за счет работодателя:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="training-guarantee" value="no" checked>
+                            <span>Нет</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="training-guarantee" value="yes">
+                            <span>Да</span>
+                        </label>
+                    </div>
+                    <div id="training-max-group" class="form-group" style="display: none;">
+                        <label>максимальная стоимость в год</label>
+                        <input type="number" id="training-max-cost" placeholder="например, 150000" min="0" step="0.01">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Включить пункт об обработке ПД работника:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="pd-mode" value="no" checked>
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="pd-mode" value="yes">
+                        <span>Да</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="pd-mode" value="custom">
+                        <span>Свой вариант</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="pd-custom-group" class="form-group" style="display: none;">
+                <label>Свой текст раздела 6 (включая заголовок и нумерацию):</label>
+                <textarea id="pd-custom-text" placeholder="Вставьте готовый текст для раздела 6"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Включить пункт об исключительных правах:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="exclusive-rights-mode" value="no" checked>
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="exclusive-rights-mode" value="transfer">
+                        <span>Да (права передаются работодателю)</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="exclusive-rights-mode" value="stay">
+                        <span>Да (права остаются у работника)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="exclusive-rights-reward-mode-block" class="form-group" style="display: none;">
+                <label>Указать размер вознаграждения за служебное произведение:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="exclusive-rights-reward-mode" value="no" checked>
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="exclusive-rights-reward-mode" value="yes">
+                        <span>Да</span>
+                    </label>
+                </div>
+                <div id="exclusive-rights-reward-amount-group" class="form-group" style="display: none;">
+                    <label>размер вознаграждения</label>
+                    <input type="number" id="exclusive-rights-reward-amount" placeholder="50000" min="0" step="0.01">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Дисциплинарная ответственность работника:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="discipline-mode" value="none">
+                        <span>Не указывается в договоре</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="discipline-mode" value="law" checked>
+                        <span>Устанавливается законодательством</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="discipline-mode" value="contract">
+                        <span>Описывается в договоре</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="disciplinary-types-block" class="form-group" style="display: none;">
+                <label>Указать в договоре виды дисциплинарных взысканий:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="disciplinary-types-mode" value="no" checked>
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="disciplinary-types-mode" value="yes">
+                        <span>Да</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Полная материальная ответственность работника:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="material-liability-mode" value="none" checked>
+                        <span>Не указывается в договоре</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="material-liability-mode" value="contract">
+                        <span>Предусмотрена в договоре</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="material-liability-mode" value="separate">
+                        <span>Предусмотрена в отдельном соглашении</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="material-liability-list-block" class="form-group" style="display: none;">
+                <label>Укажите подробный перечень имущества, вверенного Работнику:</label>
+                <textarea id="material-liability-list" placeholder="Например: инструменты, оборудование, ТМЦ (по разовому или иному документу)"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Ответственность работника за разглашение конфиденциальной информации:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="confidentiality-mode" value="none" checked>
+                        <span>Не указывается в договоре</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="confidentiality-mode" value="contract">
+                        <span>Предусмотрена в договоре</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="confidentiality-mode" value="separate">
+                        <span>Предусмотрена в отдельном соглашении</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Указать пункт о расторжении договора:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="termination-grounds-mode" value="no">
+                        <span>Нет</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="termination-grounds-mode" value="tc" checked>
+                        <span>Да (отсылка к ТК РФ)</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="termination-grounds-mode" value="articles">
+                        <span>Да (конкретные статьи ТК РФ)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Ознакомление работника с локальными актами:</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="lna-mode" value="simple" checked>
+                        <span>Да</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="lna-mode" value="custom">
+                        <span>Да (указать свои ЛНА)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div id="lna-custom-block" class="form-group" style="display: none;">
+                <label>Указать наименования ЛНА:</label>
+                <textarea id="lna-custom-text" placeholder="Например: Положение о персональных данных; Инструкция по защите конфиденциальной информации; должностная инструкция"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Место составления договора:</label>
+                <input type="text" id="contract-place" placeholder="г. Москва" value="г. Москва">
+            </div>
+
+            <div class="form-group">
+                <label>Дата составления договора:</label>
+                <input type="date" id="contract-date">
+            </div>
+
+            <!-- Кнопки в ряд -->
+            <div class="button-row">
+                <button class="download-btn" onclick="downloadContract()">📄 Скачать HTML</button>
+                <button class="download-btn" onclick="downloadPDF()">📄 Скачать PDF</button>
+                <button class="download-btn" onclick="downloadWord()">Скачать Word (.doc)</button>
+            </div>
+        </div>
+
+        <div class="preview-panel">
+            <h2>Предварительный просмотр</h2>
+            <div id="contract-preview">
+                <p class="placeholder">Заполните форму слева, чтобы увидеть предварительный просмотр трудового договора...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация дат
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('contract-date').value = today;
+        document.getElementById('start-date').value = today;
+        document.getElementById('passport-date').value = '2000-01-01'; // пример
+
+        function updateEmployerStatusUI() {
+            const status = document.querySelector('input[name="employer-status"]:checked')?.value || 'jur';
+
+            const jurBlock = document.getElementById('employer-status-jur');
+            const ipBlock = document.getElementById('employer-status-ip');
+            const personBlock = document.getElementById('employer-status-person');
+
+            if (jurBlock) jurBlock.style.display = status === 'jur' ? 'block' : 'none';
+            if (ipBlock) ipBlock.style.display = status === 'ip' ? 'block' : 'none';
+            if (personBlock) personBlock.style.display = status === 'person' ? 'block' : 'none';
+
+            // Для юрлица фиксируем readonly-значения (чтобы в preview/подписе было корректно).
+            const positionInput = document.getElementById('employer-position');
+            if (positionInput) positionInput.value = 'генеральный директор';
+
+            const authorityInput = document.getElementById('employer-authority');
+            if (authorityInput) authorityInput.value = 'Устава';
+        }
+
+        document.querySelectorAll('input[name="employer-status"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                updateEmployerStatusUI();
+            });
+        });
+
+        updateEmployerStatusUI();
+
+        function updateCitizenshipUI() {
+            const citizenship = document.querySelector('input[name="employee-citizenship"]:checked')?.value || 'ru';
+            const foreignFields = document.getElementById('citizenship-foreign-fields');
+            if (!foreignFields) return;
+            foreignFields.style.display = citizenship === 'foreign' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="employee-citizenship"]').forEach(radio => {
+            radio.addEventListener('change', updateCitizenshipUI);
+        });
+        updateCitizenshipUI();
+
+        function updateEmployeePositionModeUI() {
+            const mode = document.querySelector('input[name="employee-position-mode"]:checked')?.value || 'yes';
+            const positionBlock = document.getElementById('employee-position-block');
+            const functionBlock = document.getElementById('employee-function-block');
+            if (positionBlock) positionBlock.style.display = mode === 'yes' ? 'block' : 'none';
+            if (functionBlock) functionBlock.style.display = mode === 'no' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="employee-position-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateEmployeePositionModeUI);
+        });
+        updateEmployeePositionModeUI();
+
+        function updateDutiesSourceUI() {
+            const source = document.querySelector('input[name="duties-source"]:checked')?.value || 'contract';
+            const textGroup = document.getElementById('duties-text-group');
+            const attachmentGroup = document.getElementById('duties-attachment-name-group');
+
+            if (textGroup) textGroup.style.display = (source === 'contract' || source === 'contract+instruction') ? 'block' : 'none';
+            if (attachmentGroup) attachmentGroup.style.display = source === 'attachment' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="duties-source"]').forEach(radio => {
+            radio.addEventListener('change', updateDutiesSourceUI);
+        });
+        updateDutiesSourceUI();
+
+        function updateQualificationUI() {
+            const qual = document.querySelector('input[name="has-qualification"]:checked')?.value || 'no';
+            const group = document.getElementById('qualification-group');
+            if (!group) return;
+            group.style.display = qual === 'yes' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="has-qualification"]').forEach(radio => {
+            radio.addEventListener('change', updateQualificationUI);
+        });
+        updateQualificationUI();
+
+        // Условные поля
+        function updateProbationUI() {
+            const probationType = document.querySelector('input[name="probation-type"]:checked')?.value || 'no';
+            const group = document.getElementById('probation-group');
+            if (group) group.style.display = probationType === 'yes' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="probation-type"]').forEach(radio => {
+            radio.addEventListener('change', updateProbationUI);
+        });
+        updateProbationUI();
+
+        // Старые поля премий/надбавок удалены. Стимулирующие выплаты управляются через stim-payouts-mode.
+
+        document.getElementById('has-additional-vacation').addEventListener('change', function() {
+            document.getElementById('additional-vacation-group').style.display = this.checked ? 'block' : 'none';
+        });
+
+        function updateFixedTermUI() {
+            const fixedTermType = document.querySelector('input[name="fixed-term-type"]:checked')?.value || 'indefinite';
+            const group = document.getElementById('fixed-term-fields');
+            if (group) group.style.display = fixedTermType === 'fixed' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="fixed-term-type"]').forEach(radio => {
+            radio.addEventListener('change', updateFixedTermUI);
+        });
+        updateFixedTermUI();
+
+        document.getElementById('has-district-coeff').addEventListener('change', function() {
+            document.getElementById('district-coeff-fields').style.display = this.checked ? 'block' : 'none';
+        });
+
+        document.getElementById('has-harmful').addEventListener('change', function() {
+            document.getElementById('harmful-fields').style.display = this.checked ? 'block' : 'none';
+        });
+
+        function updateWorkModeUI() {
+            const mode = document.querySelector('input[name="work-mode"]:checked')?.value || 'five';
+
+            const ids = {
+                flexible: 'work-mode-flexible-fields',
+                five: 'work-mode-five-fields',
+                six: 'work-mode-six-fields',
+                irregular: 'work-mode-irregular-fields',
+                shift: 'work-mode-shift-fields',
+                night: 'work-mode-night-fields'
+            };
+
+            Object.values(ids).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+
+            const activeId = ids[mode];
+            const activeEl = activeId ? document.getElementById(activeId) : null;
+            if (activeEl) activeEl.style.display = 'block';
+        }
+
+        document.querySelectorAll('input[name="work-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateWorkModeUI);
+        });
+        updateWorkModeUI();
+
+        function updateWorkplaceUI() {
+            const mode = document.querySelector('input[name="workplace-mode"]:checked')?.value || 'address';
+            const addressGroup = document.getElementById('workplace-address-group');
+            const remoteGroup = document.getElementById('workplace-remote-group');
+            const hybridGroup = document.getElementById('workplace-hybrid-group');
+            const travelGroup = document.getElementById('workplace-travel-group');
+
+            if (addressGroup) addressGroup.style.display = mode === 'address' ? 'block' : 'none';
+            if (remoteGroup) remoteGroup.style.display = mode === 'remote' ? 'block' : 'none';
+            if (hybridGroup) hybridGroup.style.display = mode === 'hybrid' ? 'block' : 'none';
+            if (travelGroup) travelGroup.style.display = mode === 'travel' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="workplace-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateWorkplaceUI);
+        });
+        updateWorkplaceUI();
+
+        function updatePayModeUI() {
+            const mode = document.querySelector('input[name="pay-mode"]:checked')?.value || 'fixed';
+            const fixedGroup = document.getElementById('pay-fixed-group');
+            const pieceGroup = document.getElementById('pay-piece-group');
+            const tariffGroup = document.getElementById('pay-tariff-group');
+            if (fixedGroup) fixedGroup.style.display = mode === 'fixed' ? 'block' : 'none';
+            if (pieceGroup) pieceGroup.style.display = mode === 'piece' ? 'block' : 'none';
+            if (tariffGroup) tariffGroup.style.display = mode === 'tariff' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="pay-mode"]').forEach(radio => {
+            radio.addEventListener('change', updatePayModeUI);
+        });
+        updatePayModeUI();
+
+        function updateIndexationUI() {
+            const mode = document.querySelector('input[name="indexation-mode"]:checked')?.value || 'no';
+            const group = document.getElementById('indexation-contract-group');
+            if (group) group.style.display = mode === 'contract' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="indexation-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateIndexationUI);
+        });
+        updateIndexationUI();
+
+        function updateCompensationsUI() {
+            const mode = document.querySelector('input[name="compensations-mode"]:checked')?.value || 'no';
+            const group = document.getElementById('compensations-details');
+            if (group) group.style.display = mode === 'yes' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="compensations-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateCompensationsUI);
+        });
+        updateCompensationsUI();
+
+        function updateExtraGuaranteesUI() {
+            const mode = document.querySelector('input[name="extra-guarantees-mode"]:checked')?.value || 'no';
+            const block = document.getElementById('extra-guarantees-block');
+            if (block) block.style.display = mode === 'yes' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="extra-guarantees-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateExtraGuaranteesUI);
+        });
+        updateExtraGuaranteesUI();
+
+        function updateRelocationMaxUI() {
+            const mode = document.querySelector('input[name="relocation-guarantee"]:checked')?.value || 'no';
+            const group = document.getElementById('relocation-max-group');
+            if (group) group.style.display = mode === 'yes' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="relocation-guarantee"]').forEach(radio => {
+            radio.addEventListener('change', updateRelocationMaxUI);
+        });
+        updateRelocationMaxUI();
+
+        function updateHousingMaxUI() {
+            const mode = document.querySelector('input[name="housing-guarantee"]:checked')?.value || 'no';
+            const group = document.getElementById('housing-max-group');
+            if (group) group.style.display = mode === 'yes' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="housing-guarantee"]').forEach(radio => {
+            radio.addEventListener('change', updateHousingMaxUI);
+        });
+        updateHousingMaxUI();
+
+        function updateTrainingMaxUI() {
+            const mode = document.querySelector('input[name="training-guarantee"]:checked')?.value || 'no';
+            const group = document.getElementById('training-max-group');
+            if (group) group.style.display = mode === 'yes' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="training-guarantee"]').forEach(radio => {
+            radio.addEventListener('change', updateTrainingMaxUI);
+        });
+        updateTrainingMaxUI();
+
+        function updatePDUI() {
+            const mode = document.querySelector('input[name="pd-mode"]:checked')?.value || 'no';
+            const group = document.getElementById('pd-custom-group');
+            if (group) group.style.display = mode === 'custom' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="pd-mode"]').forEach(radio => {
+            radio.addEventListener('change', updatePDUI);
+        });
+        updatePDUI();
+
+        function updateExclusiveRightsUI() {
+            const mode = document.querySelector('input[name="exclusive-rights-mode"]:checked')?.value || 'no';
+            const rewardBlock = document.getElementById('exclusive-rights-reward-mode-block');
+            if (rewardBlock) rewardBlock.style.display = mode === 'transfer' ? 'block' : 'none';
+
+            const rewardMode = document.querySelector('input[name="exclusive-rights-reward-mode"]:checked')?.value || 'no';
+            const amountGroup = document.getElementById('exclusive-rights-reward-amount-group');
+            if (amountGroup) amountGroup.style.display = mode === 'transfer' && rewardMode === 'yes' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="exclusive-rights-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateExclusiveRightsUI);
+        });
+        document.querySelectorAll('input[name="exclusive-rights-reward-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateExclusiveRightsUI);
+        });
+        updateExclusiveRightsUI();
+
+        function updateDisciplineUI() {
+            const mode = document.querySelector('input[name="discipline-mode"]:checked')?.value || 'law';
+            const block = document.getElementById('disciplinary-types-block');
+            if (block) block.style.display = mode === 'contract' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="discipline-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateDisciplineUI);
+        });
+        updateDisciplineUI();
+
+        function updateMaterialLiabilityUI() {
+            const mode = document.querySelector('input[name="material-liability-mode"]:checked')?.value || 'none';
+            const block = document.getElementById('material-liability-list-block');
+            if (block) block.style.display = mode === 'contract' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="material-liability-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateMaterialLiabilityUI);
+        });
+        updateMaterialLiabilityUI();
+
+        function updateLnaUI() {
+            const mode = document.querySelector('input[name="lna-mode"]:checked')?.value || 'simple';
+            const block = document.getElementById('lna-custom-block');
+            if (block) block.style.display = mode === 'custom' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="lna-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateLnaUI);
+        });
+        updateLnaUI();
+
+        function updateStimPayoutsUI() {
+            const mode = document.querySelector('input[name="stim-payouts-mode"]:checked')?.value || 'no';
+            const bonusGroup = document.getElementById('stim-payouts-fields');
+            const allowanceGroup = document.getElementById('stim-allowance-fields');
+
+            if (bonusGroup) bonusGroup.style.display = (mode === 'bonus' || mode === 'both') ? 'block' : 'none';
+            if (allowanceGroup) allowanceGroup.style.display = (mode === 'allowance' || mode === 'both') ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('input[name="stim-payouts-mode"]').forEach(radio => {
+            radio.addEventListener('change', updateStimPayoutsUI);
+        });
+        updateStimPayoutsUI();
+
+        // Обновление preview при любом изменении
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('input', updatePreview);
+            input.addEventListener('change', updatePreview);
+        });
+
+        function getFormData() {
+            const employerStatus = document.querySelector('input[name="employer-status"]:checked')?.value || 'jur';
+            return {
+                contractNumber: document.getElementById('contract-number').value,
+                employerStatus: employerStatus,
+                employerName: document.getElementById('employer-name').value,
+                employerIpFullName: document.getElementById('employer-ip-fullname')?.value || '',
+                employerIpOgrnip: document.getElementById('employer-ip-ogrnip')?.value || '',
+                employerPersonFullName: document.getElementById('employer-person-fullname')?.value || '',
+                employerLegalAddress: document.getElementById('employer-legal-address').value,
+                employerInn: document.getElementById('employer-inn').value,
+                employerKpp: document.getElementById('employer-kpp').value,
+                employerOgrn: document.getElementById('employer-ogrn').value,
+                employerBank: document.getElementById('employer-bank').value,
+                employerPosition: document.getElementById('employer-position').value,
+                employerRepresentative: document.getElementById('employer-representative').value,
+                employerAuthority: document.getElementById('employer-authority').value,
+                employeeName: document.getElementById('employee-name').value,
+                employeeCitizenship: document.querySelector('input[name="employee-citizenship"]:checked')?.value || 'ru',
+                employeeForeignCountry: document.getElementById('employee-foreign-country')?.value || '',
+                employeeStayBase: document.getElementById('employee-stay-base')?.value || '',
+                employeeWorkPermit: document.getElementById('employee-work-permit')?.value || '',
+                passportSeries: document.getElementById('passport-series').value,
+                passportNumber: document.getElementById('passport-number').value,
+                passportIssued: document.getElementById('passport-issued').value,
+                passportDate: document.getElementById('passport-date').value,
+                passportCode: document.getElementById('passport-code').value,
+                employeeAddress: document.getElementById('employee-address').value,
+                employeeSnils: document.getElementById('employee-snils').value,
+                employeeInn: document.getElementById('employee-inn').value,
+                employeePhone: document.getElementById('employee-phone').value,
+                employeePositionMode: document.querySelector('input[name="employee-position-mode"]:checked')?.value || 'yes',
+                position: document.getElementById('position').value,
+                employeeFunctionDescription: document.getElementById('employee-function-description')?.value || '',
+                department: document.getElementById('department').value,
+                workPlace: document.getElementById('work-place').value,
+                workType: document.querySelector('input[name="work-type"]:checked')?.value || 'main',
+                dutiesSource: document.querySelector('input[name="duties-source"]:checked')?.value || 'contract',
+                employeeDuties: document.getElementById('employee-duties')?.value || '',
+                employeeDutiesAttachmentName: document.getElementById('employee-duties-attachment-name')?.value || '',
+                hasQualification: document.querySelector('input[name="has-qualification"]:checked')?.value === 'yes',
+                employeeQualification: document.getElementById('employee-qualification')?.value || '',
+                isFixedTerm: (document.querySelector('input[name="fixed-term-type"]:checked')?.value || 'indefinite') === 'fixed',
+                fixedTermReason: document.getElementById('fixed-term-reason').value,
+                fixedTermEnd: document.getElementById('fixed-term-end').value,
+                startDate: document.getElementById('start-date').value,
+                hasProbation: (document.querySelector('input[name="probation-type"]:checked')?.value || 'no') === 'yes',
+                probationPeriod: document.getElementById('probation-period').value,
+                // Система оплаты труда
+                payMode: document.querySelector('input[name="pay-mode"]:checked')?.value || 'fixed',
+                payFixedAmount: document.getElementById('pay-fixed-amount')?.value || '',
+                payPieceAmount: document.getElementById('pay-piece-amount')?.value || '',
+                payPieceUnit: document.getElementById('pay-piece-unit')?.value || '',
+                payPieceActionDescription: document.getElementById('pay-piece-action-description')?.value || '',
+                payPieceDocName: document.getElementById('pay-piece-doc-name')?.value || '',
+                payTariffAmount: document.getElementById('pay-tariff-amount')?.value || '',
+                // Индексация
+                indexationMode: document.querySelector('input[name="indexation-mode"]:checked')?.value || 'no',
+                indexationOrder: document.getElementById('indexation-order')?.value || '',
+                // Компенсации
+                compensationsMode: document.querySelector('input[name="compensations-mode"]:checked')?.value || 'no',
+                overtimeComp: document.querySelector('input[name="overtime-comp"]:checked')?.value || 'no',
+                nightComp: document.querySelector('input[name="night-comp"]:checked')?.value || 'no',
+                hasDistrictCoeff: document.getElementById('has-district-coeff').checked,
+                districtCoeff: document.getElementById('district-coeff').value,
+                northBonus: document.getElementById('north-bonus').value,
+                stimPayoutsMode: document.querySelector('input[name="stim-payouts-mode"]:checked')?.value || 'no',
+                stimBonusAmount: document.getElementById('stim-bonus-amount')?.value || '',
+                stimAllowanceAmount: document.getElementById('stim-allowance-amount')?.value || '',
+                hasHarmful: document.getElementById('has-harmful').checked,
+                harmfulComp: document.getElementById('harmful-comp').value,
+                workMode: document.querySelector('input[name="work-mode"]:checked')?.value || 'five',
+                // Гибкое время
+                flexTotalHoursWeek: document.getElementById('flex-total-hours-week')?.value,
+                flexHoursPerDay: document.getElementById('flex-hours-per-day')?.value,
+                flexWorkingDays: document.getElementById('flex-working-days')?.value,
+                flexWeekendDays: document.getElementById('flex-weekend-days')?.value,
+                flexPresenceFrom: document.getElementById('flex-presence-from')?.value,
+                flexPresenceTo: document.getElementById('flex-presence-to')?.value,
+                flexBreakFrom: document.getElementById('flex-break-from')?.value,
+                flexBreakTo: document.getElementById('flex-break-to')?.value,
+                flexVariableStartFrom: document.getElementById('flex-variable-start-from')?.value,
+                flexVariableStartTo: document.getElementById('flex-variable-start-to')?.value,
+                flexVariableEndFrom: document.getElementById('flex-variable-end-from')?.value,
+                flexVariableEndTo: document.getElementById('flex-variable-end-to')?.value,
+                // 5 дней в неделю
+                fiveHoursPerDay: document.getElementById('five-hours-per-day')?.value,
+                fiveStartTime: document.getElementById('five-start-time')?.value,
+                fiveEndTime: document.getElementById('five-end-time')?.value,
+                fiveBreakFrom: document.getElementById('five-break-from')?.value,
+                fiveBreakTo: document.getElementById('five-break-to')?.value,
+                // 6 дней в неделю
+                sixMonFriHours: document.getElementById('six-mon-fri-hours')?.value,
+                sixSatHours: document.getElementById('six-sat-hours')?.value,
+                sixBreakFrom: document.getElementById('six-break-from')?.value,
+                sixBreakTo: document.getElementById('six-break-to')?.value,
+                // Ночное время
+                nightHoursPerDay: document.getElementById('night-hours-per-day')?.value,
+                nightStartTime: document.getElementById('night-start-time')?.value,
+                nightEndTime: document.getElementById('night-end-time')?.value,
+                nightBreakFrom: document.getElementById('night-break-from')?.value,
+                nightBreakTo: document.getElementById('night-break-to')?.value,
+                nightBreakDuration: document.getElementById('night-break-duration')?.value,
+                // Рабочее место
+                workplaceMode: document.querySelector('input[name="workplace-mode"]:checked')?.value || 'address',
+                workplaceAddress: document.getElementById('workplace-address')?.value,
+                workplaceSettlement: document.getElementById('workplace-settlement')?.value,
+                workplaceHybridAddress: document.getElementById('workplace-hybrid-address')?.value,
+                vacationDays: document.getElementById('vacation-days').value,
+                hasAdditionalVacation: document.getElementById('has-additional-vacation').checked,
+                additionalVacationDays: document.getElementById('additional-vacation-days').value,
+                salaryTransactionMode: document.querySelector('input[name="salary-transaction-mode"]:checked')?.value || 'bank',
+                advanceDay: document.getElementById('advance-day').value,
+                salaryDay: document.getElementById('salary-day').value,
+                hasNda: document.getElementById('has-nda').checked,
+                hasMaterialLiability: document.getElementById('has-material-liability').checked,
+                hasBusinessTrips: document.getElementById('has-business-trips').checked,
+                extraGuaranteesMode: document.querySelector('input[name="extra-guarantees-mode"]:checked')?.value || 'no',
+                relocationGuarantee: document.querySelector('input[name="relocation-guarantee"]:checked')?.value || 'no',
+                relocationMaxAmount: document.getElementById('relocation-max-amount')?.value || '',
+                housingGuarantee: document.querySelector('input[name="housing-guarantee"]:checked')?.value || 'no',
+                housingMaxAmount: document.getElementById('housing-max-amount')?.value || '',
+                dmsGuarantee: document.querySelector('input[name="dms-guarantee"]:checked')?.value || 'no',
+                trainingGuarantee: document.querySelector('input[name="training-guarantee"]:checked')?.value || 'no',
+                trainingMaxCost: document.getElementById('training-max-cost')?.value || '',
+                pdMode: document.querySelector('input[name="pd-mode"]:checked')?.value || 'no',
+                pdCustomText: document.getElementById('pd-custom-text')?.value || '',
+                exclusiveRightsMode: document.querySelector('input[name="exclusive-rights-mode"]:checked')?.value || 'no',
+                exclusiveRightsRewardMode: document.querySelector('input[name="exclusive-rights-reward-mode"]:checked')?.value || 'no',
+                exclusiveRightsRewardAmount: document.getElementById('exclusive-rights-reward-amount')?.value || '',
+                disciplineMode: document.querySelector('input[name="discipline-mode"]:checked')?.value || 'law',
+                disciplinaryTypesMode: document.querySelector('input[name="disciplinary-types-mode"]:checked')?.value || 'no',
+                materialLiabilityMode: document.querySelector('input[name="material-liability-mode"]:checked')?.value || 'none',
+                materialLiabilityList: document.getElementById('material-liability-list')?.value || '',
+                confidentialityMode: document.querySelector('input[name="confidentiality-mode"]:checked')?.value || 'none',
+                terminationGroundsMode: document.querySelector('input[name="termination-grounds-mode"]:checked')?.value || 'tc',
+                lnaMode: document.querySelector('input[name="lna-mode"]:checked')?.value || 'simple',
+                lnaCustomText: document.getElementById('lna-custom-text')?.value || '',
+                contractPlace: document.getElementById('contract-place').value,
+                contractDate: document.getElementById('contract-date').value
+            };
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return '[дата]';
+            const date = new Date(dateString);
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            return `${day}.${month}.${year}`;
+        }
+
+        function getWorkScheduleText(data) {
+            const schedule = data.workSchedule;
+            if (schedule === 'standard') {
+                return `пятидневная рабочая неделя с двумя выходными днями (суббота и воскресенье), продолжительность ежедневной работы — 8 часов, начало работы в ${data.workStartTime || '09:00'}, окончание — в ${data.workEndTime || '18:00'}, перерыв на обед ${data.lunchBreak || 'с 13:00 до 14:00'}`;
+            } else if (schedule === 'shift') {
+                return 'сменный график работы согласно графику сменности';
+            } else if (schedule === 'flexible') {
+                return 'гибкий график работы по согласованию с непосредственным руководителем';
+            } else if (schedule === 'remote') {
+                return 'дистанционный режим работы';
+            }
+            return 'режим рабочего времени определяется правилами внутреннего трудового распорядка';
+        }
+
+        // Улучшенная функция сумма прописью (рубли)
+        function numberToWords(num) {
+            if (!num || isNaN(num)) return '[сумма прописью]';
+            num = parseFloat(num).toFixed(2); // копейки
+            let rubles = Math.floor(parseFloat(num));
+            let copecks = Math.round((parseFloat(num) - rubles) * 100);
+            
+            const words = numberToWordsRubles(rubles);
+            let result = words + ' ' + rubleWord(rubles);
+            if (copecks > 0) {
+                result += ' ' + copecks.toString().padStart(2, '0') + ' копеек'; // упрощённо
+            }
+            return result;
+        }
+
+        function rubleWord(n) {
+            const lastDigit = n % 10;
+            const lastTwo = n % 100;
+            if (lastTwo >= 11 && lastTwo <= 14) return 'рублей';
+            if (lastDigit === 1) return 'рубль';
+            if (lastDigit >= 2 && lastDigit <= 4) return 'рубля';
+            return 'рублей';
+        }
+
+        function numberToWordsRubles(n) {
+            if (n === 0) return 'ноль';
+            const ones = ['', 'один', 'два', 'три', 'четыре', 'пять', 'шесть', 'семь', 'восемь', 'девять'];
+            const teens = ['десять', 'одиннадцать', 'двенадцать', 'тринадцать', 'четырнадцать', 'пятнадцать', 'шестнадцать', 'семнадцать', 'восемнадцать', 'девятнадцать'];
+            const tens = ['', '', 'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят', 'семьдесят', 'восемьдесят', 'девяносто'];
+            const hundreds = ['', 'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'шестьсот', 'семьсот', 'восемьсот', 'девятьсот'];
+            const thousands = ['тысяча', 'тысячи', 'тысяч'];
+            const millions = ['миллион', 'миллиона', 'миллионов'];
+
+            let result = '';
+            let num = n;
+
+            // миллионы
+            if (num >= 1000000) {
+                let mil = Math.floor(num / 1000000);
+                result += numberToWordsHelper(mil, ones, teens, tens, hundreds) + ' ';
+                if (mil % 10 === 1 && mil % 100 !== 11) result += millions[0];
+                else if (mil % 10 >= 2 && mil % 10 <= 4 && (mil % 100 < 10 || mil % 100 >= 20)) result += millions[1];
+                else result += millions[2];
+                result += ' ';
+                num %= 1000000;
+            }
+
+            // тысячи
+            if (num >= 1000) {
+                let th = Math.floor(num / 1000);
+                let thWords = numberToWordsHelper(th, ones, teens, tens, hundreds);
+                // склонение тысяч: одна тысяча, две тысячи, пять тысяч
+                thWords = thWords.replace(/один$/, 'одна').replace(/два$/, 'две');
+                result += thWords + ' ';
+                if (th % 10 === 1 && th % 100 !== 11) result += thousands[0];
+                else if (th % 10 >= 2 && th % 10 <= 4 && (th % 100 < 10 || th % 100 >= 20)) result += thousands[1];
+                else result += thousands[2];
+                result += ' ';
+                num %= 1000;
+            }
+
+            result += numberToWordsHelper(num, ones, teens, tens, hundreds);
+            return result.trim();
+        }
+
+        function numberToWordsHelper(num, ones, teens, tens, hundreds) {
+            if (num === 0) return '';
+            let res = '';
+            if (num >= 100) {
+                res += hundreds[Math.floor(num / 100)] + ' ';
+                num %= 100;
+            }
+            if (num >= 10 && num < 20) {
+                res += teens[num - 10] + ' ';
+                return res;
+            }
+            if (num >= 20) {
+                res += tens[Math.floor(num / 10)] + ' ';
+                num %= 10;
+            }
+            if (num > 0) {
+                res += ones[num] + ' ';
+            }
+            return res;
+        }
+
+        function updatePreview() {
+            const data = getFormData();
+            const preview = document.getElementById('contract-preview');
+            
+            // Подготовка паспортных данных
+            let passportStr = '';
+            if (data.passportSeries && data.passportNumber) {
+                passportStr = `серия ${data.passportSeries} № ${data.passportNumber}`;
+                if (data.passportIssued) passportStr += `, выдан: ${data.passportIssued}`;
+                if (data.passportDate) passportStr += ` ${formatDate(data.passportDate)}`;
+                if (data.passportCode) passportStr += `, код подразделения: ${data.passportCode}`;
+            } else {
+                passportStr = data.employeePassport || '[паспортные данные]';
+            }
+
+            const employerDisplayName = data.employerStatus === 'jur'
+                ? (data.employerName || '[Наименование работодателя]')
+                : (data.employerStatus === 'ip'
+                    ? (data.employerIpFullName || '[ФИО работодателя]')
+                    : (data.employerPersonFullName || '[ФИО работодателя]'));
+
+            let employerIntro = '';
+            if (data.employerStatus === 'jur') {
+                employerIntro = `${data.employerName || '[Наименование работодателя]'}, именуемое в дальнейшем "Работодатель", от имени которого действует ${data.employerPosition || 'генеральный директор'} ${data.employerRepresentative || '[ФИО представителя]'} на основании ${data.employerAuthority || 'Устава'}, с одной стороны, и`;
+            } else if (data.employerStatus === 'ip') {
+                employerIntro = `${data.employerIpFullName || '[ФИО работодателя]'}, зарегистрированный в регистре индивидуальных предпринимателей под № ${data.employerIpOgrnip || '[ОГРНИП]'} (далее – "Работодатель"), с одной стороны, и`;
+            } else {
+                employerIntro = `${data.employerPersonFullName || '[ФИО работодателя]'}, действующий как физическое лицо (далее – "Работодатель"), с одной стороны, и`;
+            }
+
+            let employerSignatureHtml = '';
+            if (data.employerStatus === 'jur') {
+                employerSignatureHtml = `
+                    <p>${data.employerPosition || '[должность]'}</p>
+                    <p>__________________ / ${data.employerRepresentative || '[ФИО представителя]'} /</p>
+                    <p>М.П. (при наличии)</p>
+                `;
+            } else if (data.employerStatus === 'ip') {
+                employerSignatureHtml = `
+                    <p>Индивидуальный предприниматель</p>
+                    <p>__________________ / ${data.employerIpFullName || '[ФИО работодателя]'} /</p>
+                `;
+            } else {
+                employerSignatureHtml = `
+                    <p>Физическое лицо</p>
+                    <p>__________________ / ${data.employerPersonFullName || '[ФИО работодателя]'} /</p>
+                `;
+            }
+
+            let employerSection8Html = '';
+            if (data.employerStatus === 'jur') {
+                employerSection8Html = `
+                    ${data.employerName || '[Наименование работодателя]'}<br>
+                    Юридический адрес: ${data.employerLegalAddress || '[адрес]'}<br>
+                    ИНН: ${data.employerInn || '[ИНН]'}<br>
+                    КПП: ${data.employerKpp || '[КПП]'}<br>
+                    ОГРН: ${data.employerOgrn || '[ОГРН]'}<br>
+                    Банковские реквизиты: ${data.employerBank || '[реквизиты]'}<br>
+                `;
+            } else if (data.employerStatus === 'ip') {
+                employerSection8Html = `
+                    ${data.employerIpFullName || '[ФИО работодателя]'}<br>
+                    Юридический адрес: ${data.employerLegalAddress || '[адрес]'}<br>
+                    ИНН: ${data.employerInn || '[ИНН]'}<br>
+                    ОГРНИП: ${data.employerIpOgrnip || '[ОГРНИП]'}<br>
+                    Банковские реквизиты: ${data.employerBank || '[реквизиты]'}<br>
+                `;
+            } else {
+                employerSection8Html = `
+                    ${data.employerPersonFullName || '[ФИО работодателя]'}<br>
+                    Адрес: ${data.employerLegalAddress || '[адрес]'}<br>
+                    ИНН: ${data.employerInn || '[ИНН]'}<br>
+                    Банковские реквизиты: ${data.employerBank || '[реквизиты]'}<br>
+                `;
+            }
+
+            // Формирование HTML (динамические условия по статусам и настройкам)
+            const employeeCitizenship = data.employeeCitizenship || 'ru';
+            let workerIntro = '';
+            if (employeeCitizenship === 'ru') {
+                workerIntro = `гражданин ${data.employeeName || '[ФИО работника]'}, именуемый в дальнейшем «Работник», с другой стороны,`;
+            } else {
+                workerIntro = `${data.employeeName || '[ФИО работника]'}, гражданин ${data.employeeForeignCountry || '[страна]'}, основанием пребывания на территории Российской Федерации является ${data.employeeStayBase || '[документ]'}, наличие разрешения на работу подтверждается ${data.employeeWorkPermit || '[реквизиты]'}, действующий как физическое лицо (далее – "Работник"), с другой стороны,`;
+            }
+
+            const sidesTail = `вместе именуемые "Стороны", а индивидуально – "Сторона", заключили настоящий трудовой договор (далее – "Договор") о нижеследующем:`;
+
+            const employeePositionMode = data.employeePositionMode || 'yes';
+            const dutiesSource = data.dutiesSource || 'contract';
+
+            let sub = 1;
+            const section1Parts = [];
+
+            // 1.1
+            if (employeePositionMode === 'yes') {
+                section1Parts.push(`<p>1.${sub}. Работодатель обязуется принять Работника на должность "${data.position || '[должность]'}" в соответствии со штатным расписанием Работодателя, а Работник обязуется лично выполнять определенную Договором трудовую функцию в интересах, под управлением и контролем Работодателя в соответствии с условиями Договора.</p>`);
+            } else {
+                section1Parts.push(`<p>1.${sub}. Работодатель обязуется принять Работника для выполнения следующей трудовой функции (работы): ${data.employeeFunctionDescription || '[описание функции]'}, а Работник обязуется лично выполнять определенную Договором трудовую функцию (работу) в интересах, под управлением и контролем Работодателя в соответствии с условиями Договора.</p>`);
+            }
+            sub++;
+
+            // 1.2
+            let dutiesSentence = '';
+            if (dutiesSource === 'contract') {
+                dutiesSentence = `В трудовые обязанности Работника входит: ${data.employeeDuties || '[текст обязанностей]'} (далее – "Работа").`;
+            } else if (dutiesSource === 'instruction') {
+                dutiesSentence = `Трудовые обязанности и полномочия Работника указываются в должностной инструкции (далее – "Работа").`;
+            } else if (dutiesSource === 'contract+instruction') {
+                dutiesSentence = `В трудовые обязанности Работника входит: ${data.employeeDuties || '[текст обязанностей]'}, иные трудовые обязанности указываются Работодателем в должностной инструкции (далее – "Работа").`;
+            } else {
+                dutiesSentence = `Трудовые обязанности Работника определяются в приложении к Договору (${data.employeeDutiesAttachmentName || '[название приложения]'}), далее именуемые "Работа".`;
+            }
+            section1Parts.push(`<p>1.${sub}. ${dutiesSentence}</p>`);
+            sub++;
+
+            // 1.3 (опционально)
+            if (data.hasQualification) {
+                section1Parts.push(`<p>1.${sub}. Работник имеет следующую квалификацию: ${data.employeeQualification || '[текст квалификации]'}.</p>`);
+                sub++;
+            }
+
+            // Далее по порядку: испытательный срок, вредные условия
+            if (data.hasProbation) {
+                section1Parts.push(`<p>1.${sub}. В соответствии с Договором Работнику устанавливается испытательный срок: ${data.probationPeriod || '[текст]'}.</p>`);
+                sub++;
+                section1Parts.push(`<p>1.${sub}. При неудовлетворительном прохождении Работником испытательного срока Работник освобождается (увольняется) от Работы на основании приказа Работодателя.</p>`);
+                sub++;
+            } else {
+                section1Parts.push(`<p>1.${sub}. Работник принимается на Работу без испытательного срока.</p>`);
+                sub++;
+            }
+
+            if (data.hasHarmful) {
+                section1Parts.push(`<p>1.${sub}. Условия труда на рабочем месте являются вредными/опасными. Работнику предоставляются следующие компенсации: ${data.harmfulComp || 'в соответствии с законодательством'}.</p>`);
+                sub++;
+            }
+
+            // Остальные пункты из текущего шаблона (нумерация подстраивается автоматически)
+            section1Parts.push(`<p>1.${sub}. Место работы: ${data.workPlace || data.employerLegalAddress || '[адрес места работы]'}.</p>`);
+            sub++;
+            const workType = data.workType || 'main';
+            if (workType === 'main') {
+                section1Parts.push(`<p>1.${sub}. Работа является для Работника местом основной работы.</p>`);
+            } else {
+                section1Parts.push(`<p>1.${sub}. Работник осуществляет Работу по совместительству.</p>`);
+            }
+            // Дата начала работы теперь вставляется в раздел 3 (п. 3.1)
+
+            let html = `
+                <h3>ТРУДОВОЙ ДОГОВОР № ${data.contractNumber || '_____'}</h3>
+                <p style="text-align: right;">${data.contractPlace || '[место]'}, ${formatDate(data.contractDate)}</p>
+                
+                <p>${employerIntro} ${workerIntro} ${sidesTail}</p>
+
+                <div class="section-header">1. ПРЕДМЕТ ДОГОВОРА</div>
+                ${section1Parts.join('')}
+            `;
+
+            html += `
+                <div class="section-header">2. СРОК ДЕЙСТВИЯ ДОГОВОРА</div>
+                <p>2.1. ${data.isFixedTerm
+                    ? `Договор заключен на срок до ${data.fixedTermEnd || '[дата]'} (включительно). Основанием срочности Договора является: ${data.fixedTermReason || '[причина]'}.`
+                    : 'Договор заключен на неопределенный срок.'}</p>
+            `;
+
+            html += `
+                <div class="section-header">3. РЕЖИМ РАБОЧЕГО ВРЕМЕНИ И ВРЕМЕНИ ОТДЫХА</div>
+                <p>3.1. Работник обязуется приступить к осуществлению Работы с ${formatDate(data.startDate)}.</p>
+            `;
+
+            // ---- Режим работы (раздел 3) ----
+            const parseTimeToMinutes = (t) => {
+                if (!t) return null;
+                const parts = String(t).split(':');
+                if (parts.length < 2) return null;
+                const h = parseInt(parts[0], 10);
+                const m = parseInt(parts[1], 10);
+                if (Number.isNaN(h) || Number.isNaN(m)) return null;
+                return h * 60 + m;
+            };
+
+            const getHourText = (t) => {
+                if (!t) return '[время]';
+                const parts = String(t).split(':');
+                return parts[0] || '[время]';
+            };
+
+            const getHoursDecl = (n) => {
+                const lastDigit = n % 10;
+                const lastTwo = n % 100;
+                if (lastTwo >= 11 && lastTwo <= 14) return 'часов';
+                if (lastDigit === 1) return 'час';
+                if (lastDigit >= 2 && lastDigit <= 4) return 'часа';
+                return 'часов';
+            };
+
+            const getBreakDurationText = (from, to) => {
+                const m1 = parseTimeToMinutes(from);
+                const m2 = parseTimeToMinutes(to);
+                if (m1 === null || m2 === null) return '[продолжительность]';
+                let diff = m2 - m1;
+                if (diff < 0) diff += 24 * 60;
+                const hours = diff / 60;
+                const roundedInt = Math.round(hours);
+                if (Math.abs(hours - roundedInt) < 0.01) {
+                    return `${roundedInt} ${getHoursDecl(roundedInt)}`;
+                }
+                // если не целое — выводим как есть
+                return `${String(hours).replace('.', ',')} часа`;
+            };
+
+            const mode = data.workMode || 'five';
+            let workModeHtml = '';
+            let workPlacePointNum = '3.6';
+
+            if (mode === 'flexible') {
+                workModeHtml += `<p>3.2. Работнику устанавливается режим гибкого рабочего времени суммарной продолжительностью ${data.flexTotalHoursWeek || '[часов]'} часов в неделю, ${data.flexHoursPerDay || '[часов]'} часов в день.</p>`;
+                workModeHtml += `<p>3.2.1. Рабочие дни: ${data.flexWorkingDays || '[дни]'}. Выходные дни: ${data.flexWeekendDays || '[дни]'}.</p>`;
+                workModeHtml += `<p>3.2.2. С ${data.flexPresenceFrom || '[время1]'} до ${data.flexPresenceTo || '[время2]'} работнику устанавливается фиксированное время (обязательное присутствие на рабочем месте).</p>`;
+                workModeHtml += `<p>3.2.3. Перерыв для отдыха и питания: с ${data.flexBreakFrom || '[время1]'} до ${data.flexBreakTo || '[время2]'}.</p>`;
+                workModeHtml += `<p>3.2.4. Переменное время в течение рабочего дня, в пределах которого Работник вправе по своему усмотрению начинать работу: с ${data.flexVariableStartFrom || '[время1]'} до ${data.flexVariableStartTo || '[время2]'}, заканчивать работу: с ${data.flexVariableEndFrom || '[время1]'} до ${data.flexVariableEndTo || '[время2]'}.</p>`;
+                workPlacePointNum = '3.2.5';
+            } else if (mode === 'five') {
+                const durText = getBreakDurationText(data.fiveBreakFrom, data.fiveBreakTo);
+                workModeHtml += `<p>3.2. Работнику устанавливается пятидневная рабочая неделя с двумя выходными днями: суббота и воскресенье.</p>`;
+                workModeHtml += `<p>3.3. Нормальная продолжительность рабочего времени составляет сорок часов в неделю (по ${data.fiveHoursPerDay || '[часов]'} часов в день, 5 дней в неделю), в течение которых Работник обязан все свое время, внимание и способности уделять Работе.</p>`;
+                workModeHtml += `<p>3.4. Время начала Работы: ${data.fiveStartTime || '[время]'} ч. Время окончания Работы: ${data.fiveEndTime || '[время]'} ч.</p>`;
+                workModeHtml += `<p>3.5. В течение рабочего дня Работнику устанавливается перерыв для отдыха и питания продолжительностью ${durText} в промежутке с ${getHourText(data.fiveBreakFrom)} ч. до ${getHourText(data.fiveBreakTo)} ч., который в рабочее время не включается.</p>`;
+                workPlacePointNum = '3.6';
+            } else if (mode === 'six') {
+                const durText = getBreakDurationText(data.sixBreakFrom, data.sixBreakTo);
+                workModeHtml += `<p>3.2. Работнику устанавливается рабочая неделя продолжительностью шесть дней с одним выходным днем в воскресенье.</p>`;
+                workModeHtml += `<p>3.3. Продолжительность работы Работника в рабочие дни составляет: с понедельника по пятницу ${data.sixMonFriHours || '[часов]'} часов, в субботу ${data.sixSatHours || '[часов]'} часов.</p>`;
+                workModeHtml += `<p>3.4. В течение рабочего дня Работнику устанавливается перерыв для отдыха и питания продолжительностью ${durText} часов в промежутке с ${getHourText(data.sixBreakFrom)} ч. до ${getHourText(data.sixBreakTo)} ч., который в рабочее время не включается.</p>`;
+                workPlacePointNum = '3.5';
+            } else if (mode === 'irregular') {
+                workModeHtml = `<p>3.2. Режим рабочего времени: ненормированный рабочий день. Порядок осуществления ненормированного рабочего дня определяется локальными актами Работодателя.</p>`;
+                workPlacePointNum = '3.3';
+            } else if (mode === 'shift') {
+                workModeHtml = `<p>3.2. Режим рабочего времени: сменная работа. Начало и окончание рабочего дня определяется в соответствии с графиком сменности.</p>`;
+                workPlacePointNum = '3.3';
+            } else if (mode === 'night') {
+                workModeHtml += `<p>3.2. Работа осуществляется Работником в ночное время. Работник гарантирует, что не входит в категорию лиц, которым запрещено осуществление Работы в ночное время.</p>`;
+                workModeHtml += `<p>3.3. Нормальная продолжительность рабочего времени составляет тридцать пять часов в неделю (по ${data.nightHoursPerDay || '[часов]'} часов в день, 5 дней в неделю), в течение которых Работник обязан все свое время, внимание и способности уделять Работе.</p>`;
+                workModeHtml += `<p>3.4. Рабочий день начинается с ${data.nightStartTime || '[время]'} ч. и оканчивается в ${data.nightEndTime || '[время]'} ч.</p>`;
+                workModeHtml += `<p>3.5. Работнику устанавливается перерыв для отдыха и питания продолжительностью ${data.nightBreakDuration || '[продолжительность]'}, с ${getHourText(data.nightBreakFrom)} ч. до ${getHourText(data.nightBreakTo)} ч., который в рабочее время не включается.</p>`;
+                workModeHtml += `<p>3.6. Выходные дни: суббота и воскресенье.</p>`;
+                workPlacePointNum = '3.7';
+            } else {
+                workModeHtml = `<p>3.2. Режим рабочего времени определяется правилами внутреннего трудового распорядка.</p>`;
+                workPlacePointNum = '3.3';
+            }
+
+            const workplaceMode = data.workplaceMode || 'address';
+            let workPlaceHtml = '';
+            if (workplaceMode === 'address') {
+                workPlaceHtml = `<p>${workPlacePointNum}. Рабочее место Работника расположено по адресу: ${data.workplaceAddress || '[адрес]'}. </p>`;
+            } else if (workplaceMode === 'remote') {
+                workPlaceHtml = `<p>${workPlacePointNum}. Работник выполняет свою трудовую функцию вне места нахождения Работодателя, его филиала, представительства, вне стационарного рабочего места, территории или объекта, находящегося под контролем Работодателя дистанционно (удаленно). Рабочее место Работника расположено в ${data.workplaceSettlement || '[населенный пункт]'}.</p>`;
+            } else if (workplaceMode === 'hybrid') {
+                workPlaceHtml = `<p>${workPlacePointNum}. Работник периодически выполняет свою трудовую функцию дистанционно (удаленно), вне места нахождения Работодателя, его филиала, представительства, вне стационарного рабочего места, территории или объекта, находящегося под контролем Работодателя, с чередованием периодов выполнения трудовой функции на стационарном рабочем месте, расположенном по адресу: ${data.workplaceHybridAddress || '[адрес]'}.</p>`;
+            } else if (workplaceMode === 'travel') {
+                workPlaceHtml = `<p>${workPlacePointNum}. Работа носит разъездной характер и за Работником не закрепляется конкретное рабочее место.</p>`;
+            }
+
+            html += workModeHtml + workPlaceHtml;
+
+            // ---- Права и обязанности (раздел 4) ----
+            html += `
+                <div class="section-header">4. ПРАВА И ОБЯЗАННОСТИ СТОРОН</div>
+                <p>4.1. Работник обязуется:</p>
+                <p>4.1.1. Добросовестно выполнять свои трудовые обязанности, возложенные на него трудовым договором и должностной инструкцией.</p>
+                <p>4.1.2. Соблюдать правила внутреннего трудового распорядка.</p>
+                <p>4.1.3. Соблюдать трудовую дисциплину.</p>
+                <p>4.1.4. Бережно относиться к имуществу Работодателя.</p>
+                <p>4.2. Работник имеет право на:</p>
+                <p>4.2.1. Предоставление работы, обусловленной настоящим договором.</p>
+                <p>4.2.2. Своевременную и в полном объеме выплату заработной платы.</p>
+                <p>4.2.3. Отдых, обеспечиваемый установлением нормальной продолжительности рабочего времени, предоставлением выходных дней, нерабочих праздничных дней, оплачиваемых ежегодных отпусков.</p>
+                <p>4.2.4. Иные права, предусмотренные трудовым законодательством РФ.</p>
+                <p>4.3. Работодатель обязуется:</p>
+                <p>4.3.1. Предоставить Работнику работу по обусловленной настоящим договором должности.</p>
+                <p>4.3.2. Обеспечить безопасные условия труда.</p>
+                <p>4.3.3. Выплачивать Работнику заработную плату в размере и на условиях, определенных настоящим договором.</p>
+                <p>4.3.4. Своевременно и в полном размере выплачивать Работнику заработную плату.</p>
+                <p>4.4. Работодатель имеет право:</p>
+                <p>4.4.1. Требовать от Работника исполнения им трудовых обязанностей.</p>
+                <p>4.4.2. Привлекать Работника к дисциплинарной и материальной ответственности в порядке, установленном законодательством РФ.</p>
+                ${data.hasNda ? '<p>4.1.5. Не разглашать охраняемую законом тайну (государственную, служебную, коммерческую и иную), ставшую известной Работнику в связи с исполнением им трудовых обязанностей.</p>' : ''}
+                ${data.hasMaterialLiability ? '<p>4.1.' + (data.hasNda ? '6' : '5') + '. Нести полную материальную ответственность за вверенные ценности в соответствии с законодательством РФ. С Работником заключается отдельный договор о полной материальной ответственности.</p>' : ''}
+            `;
+
+            html += `
+                <div class="section-header">5. ОПЛАТА ТРУДА</div>
+            `;
+
+            const push5Point = (text, counter) => {
+                html += `<p>5.${counter}. ${text}</p>`;
+            };
+
+            let p = 1; // 4.1, 4.2, ...
+            const payMode = data.payMode || 'fixed';
+
+            if (payMode === 'fixed') {
+                push5Point(`За выполнение трудовых обязанностей Работнику устанавливается должностной оклад в размере ${data.payFixedAmount || '[сумма]'} рублей в месяц.`, p);
+                p++;
+            } else if (payMode === 'piece') {
+                push5Point(
+                    `За выполнение трудовых обязанностей Работнику устанавливается сдельная оплата труда в размере ${data.payPieceAmount || '[стоимость]'} рублей за ${data.payPieceUnit || '[единица работы]'} исходя из сдельных расценок за определенный объем выполнения: ${data.payPieceActionDescription || '[описание действия]'}. Сдельные расценки и порядок расчета заработной платы установлены ${data.payPieceDocName || '[наименование документа]'}.`,
+                    p
+                );
+                p++;
+            } else {
+                push5Point(
+                    `За выполнение трудовых обязанностей Работнику устанавливается тарифная ставка согласно штатному расписанию в размере ${data.payTariffAmount || '[размер ставки]'} рублей в месяц.`,
+                    p
+                );
+                p++;
+            }
+
+            if (data.indexationMode && data.indexationMode !== 'no') {
+                if (data.indexationMode === 'contract') {
+                    push5Point(`Заработная плата индексируется Работодателем в следующем порядке: ${data.indexationOrder || '[описание порядка индексации]'}.`, p);
+                } else {
+                    push5Point(`Заработная плата индексируется в соответствии с локальными актами Работодателя.`, p);
+                }
+                p++;
+            }
+
+            if (data.hasDistrictCoeff) {
+                push5Point(`К заработной плате применяется районный коэффициент ${data.districtCoeff || '1.15'} и процентная надбавка ${data.northBonus || '50'}%.`, p);
+                p++;
+            }
+
+            if (data.stimPayoutsMode && data.stimPayoutsMode !== 'no') {
+                if (data.stimPayoutsMode === 'bonus') {
+                    push5Point(
+                        `Работодатель выплачивает Работнику премию в размере ${data.stimBonusAmount || '[размер премии]'} рублей по прошествии одного года с момента начала выполнения трудовых обязанностей в случае отсутствия у Работника дисциплинарных проступков, а также выполнения Работником всех трудовых обязанностей.`,
+                        p
+                    );
+                    p++;
+                } else if (data.stimPayoutsMode === 'allowance') {
+                    push5Point(
+                        `Работодатель назначает Работнику ежемесячную надбавку в размере ${data.stimAllowanceAmount || '[размер надбавки]'} рублей по прошествии одного года с момента начала выполнения трудовых обязанностей в случае отсутствия у Работника дисциплинарных проступков, а также выполнения Работником всех трудовых обязанностей.`,
+                        p
+                    );
+                    p++;
+                } else if (data.stimPayoutsMode === 'both') {
+                    push5Point(
+                        `Работодатель выплачивает Работнику премию в размере ${data.stimBonusAmount || '[размер премии]'} рублей по прошествии одного года с момента начала выполнения трудовых обязанностей в случае отсутствия у Работника дисциплинарных проступков, а также выполнения Работником всех трудовых обязанностей.`,
+                        p
+                    );
+                    p++;
+                    push5Point(
+                        `Работодатель назначает Работнику ежемесячную надбавку в размере ${data.stimAllowanceAmount || '[размер надбавки]'} рублей по прошествии одного года с момента начала выполнения трудовых обязанностей в случае отсутствия у Работника дисциплинарных проступков, а также выполнения Работником всех трудовых обязанностей.`,
+                        p
+                    );
+                    p++;
+                }
+            }
+
+            const compensationsEnabled = data.compensationsMode === 'yes';
+            if (compensationsEnabled && data.overtimeComp === 'yes') {
+                push5Point(`Сверхурочная работа оплачивается за первые два часа работы в полуторном размере, за последующие часы в двойном размере.`, p);
+                p++;
+            }
+            if (compensationsEnabled && data.nightComp === 'yes') {
+                push5Point(`Работа в ночное время оплачивается в соответствии с ночным коэффициентом оплаты труда, составляющим 1,2 от размера оплаты труда.`, p);
+                p++;
+            }
+
+            // 4.[п]. Выплата заработной платы + подпункты 4.[п].1/4.[п].2
+            const datePointNum = p;
+            const advanceDay = data.advanceDay || '20';
+            const salaryDay = data.salaryDay || '5';
+            const salaryPaymentMode = data.salaryTransactionMode || 'bank';
+            const cashPhrase = `наличными денежными средствами через кассу Работодателя в валюте Российской Федерации (в рублях)`;
+            const bankPhrase = `путем перечисления денежных средств в валюте Российской Федерации (в рублях) на счет Работника, указанный в реквизитах Договора`;
+
+            const payPhrase = salaryPaymentMode === 'cash' ? cashPhrase : bankPhrase;
+            html += `<p>5.${datePointNum}. Заработная плата выплачивается Работнику ${payPhrase}, два раза в месяц, в следующем порядке:</p>`;
+            html += `<p>5.${datePointNum}.1. ${advanceDay} числа текущего месяца - за фактически отработанное время в первой половине расчетного месяца.</p>`;
+            html += `<p>5.${datePointNum}.2. ${salaryDay} числа месяца, следующего за расчетным - за фактически отработанное время во второй половине расчетного месяца и окончательный расчет за месяц.</p>`;
+
+            p = datePointNum + 1;
+            push5Point(`В случае, если день выплаты заработной платы совпадает с выходным или нерабочим праздничным днем, выплата заработной платы происходит накануне этого дня.`, p);
+            p++;
+            push5Point(`Работодатель удерживает из заработной платы Работника все действующие налоги, подлежащие взиманию с Работника в соответствии с законодательством РФ.`, p);
+            p++;
+
+            // ---- Раздел 5: Гарантии (показывается только если выбрана хотя бы одна доп.гарантия) ----
+            const relocationYes = data.relocationGuarantee === 'yes';
+            const housingYes = data.housingGuarantee === 'yes';
+            const dmsYes = data.dmsGuarantee === 'yes';
+            const trainingYes = data.trainingGuarantee === 'yes';
+            const guaranteesAny = relocationYes || housingYes || dmsYes || trainingYes;
+
+            const pdMode = data.pdMode || 'no';
+            const pdEnabled = pdMode !== 'no';
+
+            const sectionGuaranteesNum = guaranteesAny ? 6 : null;
+            const sectionPdNum = pdEnabled ? (guaranteesAny ? 7 : 6) : null;
+
+            const exclusiveRightsMode = data.exclusiveRightsMode || 'no';
+            const exclusiveRightsRewardMode = data.exclusiveRightsRewardMode || 'no';
+            const exclusiveRightsRewardAmount = data.exclusiveRightsRewardAmount || '[сумма]';
+            const rightsEnabled = exclusiveRightsMode !== 'no';
+
+            const usedSections = new Set([4, 5]); // 4 - права/обязанности, 5 - оплата труда
+            if (sectionGuaranteesNum !== null) usedSections.add(sectionGuaranteesNum);
+            if (sectionPdNum !== null) usedSections.add(sectionPdNum);
+
+            let rightsSectionNum = rightsEnabled ? 7 : null;
+            if (rightsEnabled) {
+                while (usedSections.has(rightsSectionNum)) rightsSectionNum++;
+                usedSections.add(rightsSectionNum);
+            }
+
+            let liabilitySectionNum = 8;
+            while (usedSections.has(liabilitySectionNum)) liabilitySectionNum++;
+            usedSections.add(liabilitySectionNum);
+
+            const terminationGroundsMode = data.terminationGroundsMode || 'tc';
+            const lnaMode = data.lnaMode || 'simple';
+
+            let nextSectionAfterLiability = liabilitySectionNum + 1;
+            const terminationSectionNum = terminationGroundsMode !== 'no' ? nextSectionAfterLiability : null;
+            if (terminationSectionNum !== null) nextSectionAfterLiability++;
+
+            const lnaSectionNum = nextSectionAfterLiability;
+            nextSectionAfterLiability++;
+
+            const otherConditionsSectionNum = nextSectionAfterLiability;
+            nextSectionAfterLiability++;
+
+            const requisitesSectionNum = nextSectionAfterLiability;
+
+            if (guaranteesAny) {
+                html += `<div class="section-header">${sectionGuaranteesNum}. ГАРАНТИИ ДЛЯ РАБОТНИКА</div>`;
+                html += `<p>${sectionGuaranteesNum}. Гарантии для работника</p>`;
+                html += `<p>${sectionGuaranteesNum}.1. Работник подлежит обязательному пенсионному страхованию, обязательному медицинскому страхованию, обязательному социальному страхованию на случай временной нетрудоспособности и в иных случаях, предусмотренных законодательством РФ.</p>`;
+
+                let g = 2;
+                if (relocationYes) {
+                    const max = data.relocationMaxAmount || '[сумма]';
+                    html += `<p>${sectionGuaranteesNum}.${g}. Работодатель предоставляет дополнительные гарантии для Работника в виде компенсации расходов на переезд. Сумма компенсации определяется путем предоставления Работником документов, свидетельствующих о наличии расходов, связанных с переездом Работника в новое жилое помещение. Размер компенсации не может превышать ${max} рублей.</p>`;
+                    g++;
+                }
+                if (housingYes) {
+                    const max = data.housingMaxAmount || '[сумма]';
+                    html += `<p>${sectionGuaranteesNum}.${g}. Работодатель предоставляет дополнительные гарантии для Работника в виде ежемесячного возмещения расходов по найму жилья. Размер возмещаемых расходов определяется путем предоставления Работником документов, свидетельствующих о наличии расходов, связанных с наймом жилья, в частности договора найма жилого помещения. Размер возмещаемых расходов не может превышать ${max} рублей в месяц.</p>`;
+                    g++;
+                }
+                if (dmsYes) {
+                    html += `<p>${sectionGuaranteesNum}.${g}. Работодатель предоставляет дополнительные гарантии для Работника в виде добровольного медицинского страхования в течение одного месяца с момента начала Работы в объеме, определяемом Работодателем.</p>`;
+                    g++;
+                }
+                if (trainingYes) {
+                    const max = data.trainingMaxCost || '[сумма]';
+                    html += `<p>${sectionGuaranteesNum}.${g}. Работодатель предоставляет дополнительные гарантии для Работника в виде оплаты обучения Работника. Место обучения и направление обучения устанавливается Сторонами по взаимному согласию. Стоимость обучения в течение 1 календарного года не может превышать ${max} рублей.</p>`;
+                    g++;
+                }
+
+            }
+
+            // ---- Раздел 6: Обработка персональных данных (показывается по выбору) ----
+            if (pdEnabled) {
+                html += `<div class="section-header">${sectionPdNum}. ОБРАБОТКА ПЕРСОНАЛЬНЫХ ДАННЫХ</div>`;
+                if (pdMode === 'custom') {
+                    html += `${data.pdCustomText || ''}`;
+                } else {
+                    html += `<p>${sectionPdNum}. Обработка персональных данных</p>`;
+                    html += `<p>${sectionPdNum}.1. При обработке персональных данных Работника в целях их защиты и обеспечения прав и свобод человека и гражданина, а также при определении объема и содержания обрабатываемых персональных данных строго учитывается положение Конституции РФ, ТК РФ и иных федеральных законов РФ.</p>`;
+                    html += `<p>${sectionPdNum}.2. Обработка персональных данных Работника – получение, хранение, комбинирование, передача или любое другое использование персональных данных работника осуществляется с письменного согласия Работника исключительно в целях обеспечения соблюдения законов и иных нормативных правовых актов, обучении, обеспечения личной безопасности работников, контроля количества и качества выполняемой работы, обеспечения сохранности имущества Работника и Работодателя.</p>`;
+                    html += `<p>${sectionPdNum}.3. Получение сведений о персональных данных Работника третьей стороной разрешается только при наличии заявления с указанием конкретных персональных данных и целей, для которых они будут использованы, а также письменного согласия Работника, персональные данные которого затребованы. Защита персональных данных Работника от неправомерного их использования или утраты обеспечивается за счет Работодателя в порядке, предусмотренном федеральным законом РФ.</p>`;
+                }
+            }
+
+            // ---- Раздел 7: Исключительные права (условно) ----
+            if (rightsEnabled) {
+                html += `<div class="section-header">${rightsSectionNum}. ИСКЛЮЧИТЕЛЬНЫЕ ПРАВА</div>`;
+                const rightsText = exclusiveRightsMode === 'transfer'
+                    ? `${rightsSectionNum}.1. Исключительные права на результаты интеллектуальной деятельности и служебных аналитических материалов (в электронном виде или на бумажном носителе), созданных Работником в период Работы (выполнения трудовой функции, определенной Договором) переходят к Работодателю с момента возникновения и принадлежат Работодателю.`
+                    : `${rightsSectionNum}.1. Исключительные права на результаты интеллектуальной деятельности и служебных аналитических материалов (в электронном виде или на бумажном носителе), созданных Работником в период Работы (выполнения трудовой функции, определенной Договором) не переходят к Работодателю и принадлежат Работнику.`;
+                html += `<p>${rightsText}</p>`;
+
+                if (exclusiveRightsMode === 'transfer' && exclusiveRightsRewardMode === 'yes') {
+                    html += `<p>${rightsSectionNum}.2. Работодатель выплачивает вознаграждение за служебное произведение или иной результат интеллектуальной деятельности (в случае его фиксации и письменной передачи Работодателю) в размере ${exclusiveRightsRewardAmount} рублей в течение 15 рабочих дней с момента его передачи Работодателю, зафиксированной в письменной форме.</p>`;
+                }
+            }
+
+            // ---- Раздел 8: Ответственность сторон (всегда) ----
+            const disciplineMode = data.disciplineMode || 'law';
+            const disciplinaryTypesMode = data.disciplinaryTypesMode || 'no';
+            const materialLiabilityMode = data.materialLiabilityMode || 'none';
+            const materialLiabilityList = data.materialLiabilityList || '';
+            const confidentialityMode = data.confidentialityMode || 'none';
+
+            html += `<div class="section-header">${liabilitySectionNum}. ОТВЕТСТВЕННОСТЬ СТОРОН</div>`;
+
+            let point8 = 1;
+            html += `<p>${liabilitySectionNum}.${point8}. При нарушении условий Договора Стороны несут ответственность, установленную законодательством РФ.</p>`;
+            point8++;
+
+            // Дисциплинарная ответственность работника
+            if (disciplineMode === 'law') {
+                html += `<p>${liabilitySectionNum}.${point8}. В случае совершения Работником дисциплинарного проступка Работник подлежит дисциплинарному взысканию в соответствии с трудовым законодательством РФ.</p>`;
+                point8++;
+            } else if (disciplineMode === 'contract') {
+                const dPoint = point8;
+                html += `<p>${liabilitySectionNum}.${dPoint}. Работник несет ответственность за совершение дисциплинарного проступка, под которым понимается:</p>`;
+                html += `<p>${liabilitySectionNum}.${dPoint}.1. неисполнение трудовых обязанностей Работника, указанных в Договоре и (или) должностной инструкции;</p>`;
+                html += `<p>${liabilitySectionNum}.${dPoint}.2. нарушение трудовой дисциплины;</p>`;
+                html += `<p>${liabilitySectionNum}.${dPoint}.3. нарушение требований по охране труда;</p>`;
+                html += `<p>${liabilitySectionNum}.${dPoint}.4. разглашение охраняемой законом тайны, в том числе коммерческой тайны;</p>`;
+                html += `<p>${liabilitySectionNum}.${dPoint}.5. хищение, растрата, умышленное повреждение или уничтожение имущества, находящегося во владении (собственности) Работодателя.</p>`;
+                point8++;
+
+                if (disciplinaryTypesMode === 'yes') {
+                    const tPoint = point8;
+                    html += `<p>${liabilitySectionNum}.${tPoint}. В случае совершения Работником дисциплинарного проступка Работодатель имеет право наложить одно из следующих дисциплинарных взысканий:</p>`;
+                    html += `<p>${liabilitySectionNum}.${tPoint}.1. замечание;</p>`;
+                    html += `<p>${liabilitySectionNum}.${tPoint}.2. выговор;</p>`;
+                    html += `<p>${liabilitySectionNum}.${tPoint}.3. увольнение.</p>`;
+                    point8++;
+                }
+            }
+
+            // Блок А: Полная материальная ответственность работника
+            if (materialLiabilityMode === 'separate') {
+                const mPoint = point8;
+                html += `<p>${liabilitySectionNum}.${mPoint}. Дополнительная ответственность Работника устанавливается в договоре о полной материальной ответственности.</p>`;
+                point8++;
+            } else if (materialLiabilityMode === 'contract') {
+                const mPoint = point8;
+                html += `<p>${liabilitySectionNum}.${mPoint}. Работник несет полную материальную ответственность за следующее имущество: ${materialLiabilityList || '[укажите подробный перечень имущества, вверенное ему Работодателем по разовому или иному документу]'}. Определение размера причиненного ущерба происходит путем проведения проверки, которую инициирует и проводит Работодатель в течение 10 рабочих дней с момента когда Работодателю стало известно о возникновении ущерба. В случае, если Работник признается виновным в возникновении прямого действительного ущерба и размер ущерба меньше среднего месячного заработка Работника, Работодатель издает соответствующий акт и взыскивает с Работника возникший ущерб. В случае, если Работник признается виновным в возникновении прямого действительного ущерба и размер ущерба больше среднего месячного заработка Работника, Работодатель издает соответствующий акт. После издания акта Работодатель:</p>`;
+                html += `<p>${liabilitySectionNum}.${mPoint}.1. Предоставляет возможность Работнику добровольно возместить возникший ущерб в течение 15 календарных дней или установить иной срок для возмещения ущерба по взаимному согласию Сторон.</p>`;
+                html += `<p>${liabilitySectionNum}.${mPoint}.2. По прошествии срока, предоставленного Работнику для добровольного возмещения ущерба, Работодатель обращается в Суд для возмещения ущерба.</p>`;
+                point8++;
+            }
+
+            // Блок Б: Ответственность работника за разглашение конфиденциальной информации
+            if (confidentialityMode === 'separate') {
+                const cPoint = point8;
+                html += `<p>${liabilitySectionNum}.${cPoint}. Дополнительная ответственность Работника устанавливается в соглашении о конфиденциальности.</p>`;
+                point8++;
+            } else if (confidentialityMode === 'contract') {
+                const cPoint = point8;
+                html += `<p>${liabilitySectionNum}.${cPoint}. В случае разглашения конфиденциальной информации Работник, виновный в разглашении конфиденциальной информации, привлекается в установленном порядке к уголовной, административной, материальной, дисциплинарной и гражданско-правовой ответственности в соответствии с законодательством РФ. Под конфиденциальной информацией понимается любая информация, имеющая действительную или потенциальную ценность для Работодателя в силу неизвестности ее третьим лицам, к которой нет свободного доступа на законном основании у третьих лиц, в частности:</p>`;
+                html += `<p>${liabilitySectionNum}.${cPoint}.1. Любые сведения о клиентах и контрагентах Работодателя.</p>`;
+                html += `<p>${liabilitySectionNum}.${cPoint}.2. Сведения о проводимых Работодателем переговорах с потенциальными клиентами или контрагентами.</p>`;
+                html += `<p>${liabilitySectionNum}.${cPoint}.3. Персональные данные работников, которые осуществляли или осуществляют трудовые функции у Работодателя.</p>`;
+                html += `<p>${liabilitySectionNum}.${cPoint}.4. Персональные данные физических лиц, с которыми были заключены договоры гражданско-правового характера.</p>`;
+                html += `<p>${liabilitySectionNum}.${cPoint}.5. Условия, положения и реквизиты договоров и иных соглашений, которые заключили или планирует заключить Работодатель.</p>`;
+                html += `<p>${liabilitySectionNum}.${cPoint}.6. Сведения о техническом оснащении и технических возможностях Работодателя.</p>`;
+                html += `<p>${liabilitySectionNum}.${cPoint}.7. Сведения об имуществе и имущественном состоянии Работодателя.</p>`;
+                html += `<p>${liabilitySectionNum}.${cPoint}.8. Сведения о финансовых показателях и показателях эффективности Работодателя.</p>`;
+                point8++;
+            }
+
+            // Раздел 9: Основания прекращения договора (опционально)
+            if (terminationSectionNum !== null) {
+                html += `<div class="section-header">${terminationSectionNum}. ОСНОВАНИЯ ПРЕКРАЩЕНИЯ ДОГОВОРА</div>`;
+                if (terminationGroundsMode === 'tc') {
+                    html += `<p>${terminationSectionNum}.1. Договор может быть расторгнут или прекращен в порядке и по основаниям, предусмотренным ТК РФ.</p>`;
+                } else {
+                    html += `<p>${terminationSectionNum}.1. Договор прекращает своё действие на основании соглашения Сторон, расторжения Договора по инициативе Работника в порядке статьи 80 ТК РФ, расторжения Договора по инициативе Работодателя по основаниям, предусмотренными статьями 71 и 81 ТК РФ, а также по иным основаниям, предусмотренным статьей 77 ТК РФ.</p>`;
+                }
+            }
+
+            // Раздел 10: Порядок предоставления информации (ознакомление с ЛНА)
+            html += `<div class="section-header">${lnaSectionNum}. ПОРЯДОК ПРЕДОСТАВЛЕНИЯ ИНФОРМАЦИИ</div>`;
+            html += `<p>${lnaSectionNum}.1. Работник ознакомлен с документами Работодателя, устанавливающими порядок обработки персональных данных Работника, а также правами и обязанностями, связанными с обработкой персональных данных Работника.</p>`;
+            html += `<p>${lnaSectionNum}.2. Работник ознакомлен с последствиями разглашения конфиденциальной (в том числе служебной, коммерческой) информации.</p>`;
+
+            if (lnaMode === 'simple') {
+                html += `<p>${lnaSectionNum}.3. Работник ознакомлен с локальными актами Работодателя, в том числе со служебной инструкцией и иными документами, регулирующими трудовые отношения между Работником и Работодателем.</p>`;
+                html += `<p>${lnaSectionNum}.4. Работник подтверждает ознакомление с правилами обработки персональных данных, правилами внутреннего распорядка, должностной инструкцией и условиями Договора:</p>`;
+                html += `<p>Подпись ______ ${data.employeeName || '[ФИО работника]'}</p>`;
+            } else {
+                html += `<p>${lnaSectionNum}.3. Работник ознакомлен и согласен со следующими локальными актами Работодателя: ${data.lnaCustomText || '[указание наименования ЛНА]'}</p>`;
+                html += `<p>Подпись ______ ${data.employeeName || '[ФИО работника]'}</p>`;
+            }
+
+            // Раздел 11: Прочие условия
+            html += `<div class="section-header">${otherConditionsSectionNum}. ПРОЧИЕ УСЛОВИЯ</div>`;
+            html += `<p>${otherConditionsSectionNum}.1. Договор составлен в двух экземплярах на русском языке, по одному для каждой из Сторон.</p>`;
+
+            // Раздел 12: Реквизиты и подписи сторон
+            html += `<div class="section-header">${requisitesSectionNum}. РЕКВИЗИТЫ И ПОДПИСИ СТОРОН</div>`;
+            html += `<p><strong>Работодатель</strong><br>${employerSection8Html}</p>`;
+            html += `<p><strong>Работник</strong><br>
+${data.employeeName || '[ФИО работника]'}<br>
+Адрес регистрации: ${data.employeeAddress || '[адрес регистрации]'}<br>
+Паспорт: ${passportStr}<br>
+Банковские реквизиты: ${data.employeeBank || '[реквизиты для перечисления зарплаты]'}<br>
+СНИЛС: ${data.employeeSnils || '[СНИЛС]'}<br>
+ИНН: ${data.employeeInn || '[ИНН]'}<br>
+</p>`;
+
+            html += `<div style="margin-top: 40px;">
+                <p><strong>РАБОТОДАТЕЛЬ:</strong></p>
+                ${employerSignatureHtml}
+                <p style="margin-top: 20px;"><strong>РАБОТНИК:</strong></p>
+                <p>Подпись __________________ / ${data.employeeName || '[ФИО работника]'} /</p>
+            </div>`;
+
+            html += `<p style="margin-top: 30px; font-size: 12px;">Экземпляр Договора получен Работником: [дата получения]</p>`;
+            html += `<p style="font-size: 12px;">Подпись __________________ / ${data.employeeName || '[ФИО работника]'} / «___» _________ 20__ г.</p>`;
+
+            preview.innerHTML = html;
+        }
+
+        function downloadContract() {
+            const data = getFormData();
+            const employerOk = data.employerStatus === 'jur'
+                ? !!data.employerName && !!data.employerRepresentative
+                : (data.employerStatus === 'ip'
+                    ? !!data.employerIpFullName && !!data.employerIpOgrnip
+                    : !!data.employerPersonFullName);
+
+            const jobOk = data.employeePositionMode === 'yes'
+                ? !!data.position
+                : !!data.employeeFunctionDescription;
+
+            if (!employerOk || !data.employeeName || !jobOk) {
+                alert('Пожалуйста, заполните обязательные поля: данные работодателя (по выбранному статусу), ФИО работника и должность (или трудовую функцию).');
+                return;
+            }
+
+            const contractContent = document.getElementById('contract-preview').innerHTML;
+            
+            const fullHTML = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трудовой договор - ${data.employeeName}</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            font-size: 14px;
+        }
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .section-header {
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        @media print {
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    ${contractContent}
+</body>
+</html>`;
+
+            const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `trudovoy-dogovor-${data.employeeName.replace(/\s+/g, '-') || 'contract'}.html`;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        function downloadWord() {
+            const data = getFormData();
+            const employerOk = data.employerStatus === 'jur'
+                ? !!data.employerName && !!data.employerRepresentative
+                : (data.employerStatus === 'ip'
+                    ? !!data.employerIpFullName && !!data.employerIpOgrnip
+                    : !!data.employerPersonFullName);
+
+            const jobOk = data.employeePositionMode === 'yes'
+                ? !!data.position
+                : !!data.employeeFunctionDescription;
+
+            if (!employerOk || !data.employeeName || !jobOk) {
+                alert('Пожалуйста, заполните обязательные поля: данные работодателя (по выбранному статусу), ФИО работника и должность (или трудовую функцию).');
+                return;
+            }
+
+            const contractContent = document.getElementById('contract-preview').innerHTML;
+            const wordHTML = `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Трудовой договор</title>
+    <style>
+        body { font-family: 'Times New Roman', serif; line-height: 1.6; font-size: 14px; }
+        p { margin-bottom: 15px; text-align: justify; }
+        .section-header { font-weight: bold; margin-top: 20px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    ${contractContent}
+</body>
+</html>`;
+
+            const blob = new Blob(['\ufeff', wordHTML], { type: 'application/msword;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `trudovoy-dogovor-${data.employeeName.replace(/\s+/g, '-') || 'contract'}.doc`;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        function downloadPDF() {
+            const data = getFormData();
+            const employerOk = data.employerStatus === 'jur'
+                ? !!data.employerName && !!data.employerRepresentative
+                : (data.employerStatus === 'ip'
+                    ? !!data.employerIpFullName && !!data.employerIpOgrnip
+                    : !!data.employerPersonFullName);
+
+            const jobOk = data.employeePositionMode === 'yes'
+                ? !!data.position
+                : !!data.employeeFunctionDescription;
+
+            if (!employerOk || !data.employeeName || !jobOk) {
+                alert('Пожалуйста, заполните обязательные поля: данные работодателя (по выбранному статусу), ФИО работника и должность (или трудовую функцию).');
+                return;
+            }
+
+            const originalElement = document.getElementById('contract-preview');
+            // Клонируем элемент
+            const clonedElement = originalElement.cloneNode(true);
+            // Убираем лишние отступы, которые могут вызвать смещение
+            clonedElement.style.padding = '0';
+            clonedElement.style.margin = '0';
+            clonedElement.style.border = 'none';
+            // Добавляем клон во временный контейнер, скрытый от глаз
+            const tempDiv = document.createElement('div');
+            tempDiv.style.position = 'absolute';
+            tempDiv.style.left = '-9999px';
+            tempDiv.style.top = '0';
+            tempDiv.appendChild(clonedElement);
+            document.body.appendChild(tempDiv);
+
+            const opt = {
+                margin:        [0.5, 0.5, 0.5, 0.5],
+                filename:      `trudovoy-dogovor-${data.employeeName.replace(/\s+/g, '-') || 'contract'}.pdf`,
+                image:         { type: 'jpeg', quality: 0.98 },
+                html2canvas:   { scale: 2, letterRendering: true },
+                jsPDF:         { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(clonedElement).save().then(() => {
+                // После сохранения удаляем временный контейнер
+                document.body.removeChild(tempDiv);
+            });
+        }
+
+        // Начальное обновление preview
+        updatePreview();
+    </script>
+</body>
+</html>
